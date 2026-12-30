@@ -1,5 +1,6 @@
+import { realpathSync } from 'node:fs';
 import { spawnSync } from 'node:child_process';
-import { dirname, join } from 'node:path';
+import { dirname, join , resolve} from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const kitDir = dirname(fileURLToPath(import.meta.url));
@@ -33,4 +34,4 @@ export function main(argv = process.argv.slice(2)) {
   return result.status === null ? 1 : result.status;
 }
 
-if (process.argv[1] && fileURLToPath(import.meta.url) === fileURLToPath(new URL(`file://${process.argv[1]}`))) process.exitCode = main();
+if (process.argv[1] && realpathSync(fileURLToPath(import.meta.url)) === realpathSync(resolve(process.argv[1]))) process.exitCode = main();

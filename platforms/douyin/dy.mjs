@@ -1,6 +1,6 @@
 import { spawnSync } from 'node:child_process';
-import { existsSync, readFileSync } from 'node:fs';
-import { dirname, join } from 'node:path';
+import { existsSync, readFileSync , realpathSync} from 'node:fs';
+import { dirname, join , resolve} from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseArgs, resolveAppAndDist, resolvePath } from './scripts/kit-utils.mjs';
 
@@ -128,6 +128,6 @@ export function main(argv = process.argv.slice(2)) {
   }
 }
 
-if (process.argv[1] && fileURLToPath(import.meta.url) === fileURLToPath(new URL(`file://${process.argv[1]}`))) {
+if (process.argv[1] && realpathSync(fileURLToPath(import.meta.url)) === realpathSync(resolve(process.argv[1]))) {
   process.exitCode = main();
 }

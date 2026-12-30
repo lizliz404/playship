@@ -1,5 +1,5 @@
-import { existsSync, readFileSync, statSync } from 'node:fs';
-import { basename, join } from 'node:path';
+import { existsSync, readFileSync, statSync , realpathSync} from 'node:fs';
+import { basename, join , resolve} from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
   findProjectLayout, formatKiB, imageDimensions, lineCol, loadGameConfig, parseArgs,
@@ -336,6 +336,6 @@ export function main(argv = process.argv.slice(2)) {
   return report.ok ? 0 : 1;
 }
 
-if (process.argv[1] && fileURLToPath(import.meta.url) === fileURLToPath(new URL(`file://${process.argv[1]}`))) {
+if (process.argv[1] && realpathSync(fileURLToPath(import.meta.url)) === realpathSync(resolve(process.argv[1]))) {
   process.exitCode = main();
 }

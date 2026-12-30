@@ -1,5 +1,5 @@
-import { existsSync, readFileSync, statSync } from 'node:fs';
-import { dirname, extname, join } from 'node:path';
+import { existsSync, readFileSync, statSync , realpathSync} from 'node:fs';
+import { dirname, extname, join , resolve} from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { formatKiB, parseArgs, posixRelative, readJson, resolveAppAndDist, sha256File, walkFiles } from './kit-utils.mjs';
 import { syncRuntime } from './sync-runtime.mjs';
@@ -189,7 +189,7 @@ export function verifyProject(target, { skipVendorCheck = false, skipRuntimeSync
 
 const HELP = `Usage:\n  node verify-taptap-studio.mjs <game-dir|dist-dir> [--json] [--skip-vendor] [--skip-runtime-sync]\n`;
 
-if (process.argv[1] && fileURLToPath(import.meta.url) === fileURLToPath(new URL(`file://${process.argv[1]}`))) {
+if (process.argv[1] && realpathSync(fileURLToPath(import.meta.url)) === realpathSync(resolve(process.argv[1]))) {
   const { flags, positional } = parseArgs(process.argv.slice(2));
   if (flags.help || !positional[0]) {
     console.log(HELP);

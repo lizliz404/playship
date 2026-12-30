@@ -1,6 +1,6 @@
 import { spawnSync } from 'node:child_process';
-import { existsSync, readFileSync, writeFileSync } from 'node:fs';
-import { dirname, join } from 'node:path';
+import { existsSync, readFileSync, writeFileSync , realpathSync} from 'node:fs';
+import { dirname, join , resolve} from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { fingerprintTree, parseArgs, readJson, resolveAppAndDist } from './scripts/kit-utils.mjs';
 import { INSTALL_COMMAND, resolveToyBinary, runToyCli, SKILL_INSTALL_COMMAND } from './scripts/toy-cli.mjs';
@@ -144,6 +144,6 @@ export function main(argv = process.argv.slice(2)) {
   }
 }
 
-if (process.argv[1] && fileURLToPath(import.meta.url) === fileURLToPath(new URL(`file://${process.argv[1]}`))) {
+if (process.argv[1] && realpathSync(fileURLToPath(import.meta.url)) === realpathSync(resolve(process.argv[1]))) {
   process.exitCode = main();
 }

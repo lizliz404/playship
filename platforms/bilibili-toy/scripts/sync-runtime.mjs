@@ -1,5 +1,5 @@
-import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
-import { dirname, join } from 'node:path';
+import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync , realpathSync} from 'node:fs';
+import { dirname, join , resolve} from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseArgs, posixRelative, resolvePath, sha256File, walkFiles } from './kit-utils.mjs';
 
@@ -69,7 +69,7 @@ export function syncRuntime(target, { check = false } = {}) {
   return { ok: true, target: appRoot, fileCount: srcFiles.length, problems: [] };
 }
 
-if (process.argv[1] && fileURLToPath(import.meta.url) === fileURLToPath(new URL(`file://${process.argv[1]}`))) {
+if (process.argv[1] && realpathSync(fileURLToPath(import.meta.url)) === realpathSync(resolve(process.argv[1]))) {
   const { flags, positional } = parseArgs(process.argv.slice(2));
   if (flags.help || !positional[0]) {
     console.log('Usage: node sync-runtime.mjs <target-game-dir> [--check]');

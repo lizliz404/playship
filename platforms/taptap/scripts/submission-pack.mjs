@@ -1,5 +1,5 @@
-import { mkdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
-import { join } from 'node:path';
+import { mkdirSync, readFileSync, statSync, writeFileSync , realpathSync} from 'node:fs';
+import { join , resolve} from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { gzipSync } from 'node:zlib';
 import { formatKiB, parseArgs, posixRelative, readJson, resolvePath, walkFiles } from './kit-utils.mjs';
@@ -75,7 +75,7 @@ export function buildSubmissionPack(target, outDir) {
   return pack;
 }
 
-if (process.argv[1] && fileURLToPath(import.meta.url) === fileURLToPath(new URL(`file://${process.argv[1]}`))) {
+if (process.argv[1] && realpathSync(fileURLToPath(import.meta.url)) === realpathSync(resolve(process.argv[1]))) {
   const { flags, positional } = parseArgs(process.argv.slice(2));
   if (flags.help || !positional[0] || !flags['out-dir']) {
     console.log('Usage: node submission-pack.mjs <game-dir|dist-dir> --out-dir <dir>');
