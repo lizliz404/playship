@@ -1,0 +1,31 @@
+export {
+  buildIntroHeroSpec,
+  createBootCurtainModel,
+  mountBootCurtain,
+  mountIntroHero,
+  type BootCurtainController,
+  type BootCurtainModel,
+  type BootCurtainOptions,
+  type BootCurtainPhase,
+  type BootCurtainSnapshot,
+  type IntroHeroController,
+  type IntroHeroOptions,
+  type IntroHeroSpec,
+  type ShellTheme,
+} from './bootCurtain.ts';
+
+export {
+  DEFAULT_SETTINGS_STATE,
+  SETTINGS_LABELS,
+  createSettingsModel,
+  mountSettingsSheet,
+  type CreateSettingsModelOptions,
+  type MountSettingsSheetOptions,
+  type SettingsModel,
+  type SettingsSheetController,
+  type ShellLang,
+  type ShellQuality,
+  type ShellSettingsState,
+  type ShellSettingsStorage,
+  type ShellSpeed,
+} from './settingsSheet.ts';

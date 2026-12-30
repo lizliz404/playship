@@ -1,0 +1,29 @@
+# Studio Share Kit — Third-Party Licenses & References
+
+All core/ modules are original zero-dependency TypeScript (MIT, same terms as the studio's
+game repos). The following MIT-licensed works were referenced or adapted:
+
+1. gifenc v1.0.3 — MIT — Copyright (c) 2017 Matt DesLauriers
+   https://github.com/mattdesl/gifenc
+   Used as an npm runtime dependency by adapters/gifExporter.ts.
+   Full MIT text: https://github.com/mattdesl/gifenc/blob/master/LICENSE.md
+
+2. canvas-dither v1.0.1 — MIT — Copyright (c) Niels Leenheer
+   https://github.com/NielsLeenheer/CanvasDither
+   Atkinson 1-bit error-diffusion reference for adapters/dither.ts. The adaptation is a
+   clean TypeScript re-implementation with RGBA alpha preservation and auto-levels.
+
+3. JsBarcode v3.12.3 — MIT — Copyright (c) 2012 Johan Lindell
+   https://github.com/lindell/JsBarcode
+   Reference only for cross-checking the ISO/IEC 15417 Code 128-B symbol table used in
+   core/barcode128.ts. No JsBarcode code is bundled.
+
+4. jal-co/boarding-pass — MIT — Copyright (c) 2026 Justin Levine
+   https://github.com/jal-co/boarding-pass
+   core/tearPattern.ts adapts the seeded perforation nib profile and clip-path tear
+   from src/boarding-pass/tear.ts for a horizontal receipt top edge. Full MIT text is
+   reproduced in sizzle/THIRD-PARTY-LICENSES.txt section 4.
+
+   Other receipt interaction inspirations (MIT, no code copied):
+   - https://github.com/UlviShabanbayli/domvybe-receipt-checkout
+   - https://github.com/intframe/thermal-receipt

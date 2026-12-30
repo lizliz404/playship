@@ -1,0 +1,304 @@
+/* Studio Gesture Hint Kit — hand-drawn diegetic control hints (zero words).
+ * Layer contract: above the 3D stage / lens FX, below the HUD and end overlays.
+ * Position uses the host HUD safe inset variable `--hud-bottom-h` when present.
+ */
+.gesture-hint {
+  position: fixed;
+  left: 50%;
+  bottom: calc(var(--hud-bottom-h, 74px) + clamp(16px, 5dvh, 48px));
+  transform: translateX(-50%) translateY(8px) scale(0.95);
+  z-index: var(--layer-hint, 9);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 190ms ease, transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+  filter: drop-shadow(0 6px 12px rgba(46, 35, 29, 0.22));
+}
+
+.gesture-hint.is-visible {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0) scale(1);
+}
+
+/* Soft fogged radial shadow behind the sticker animation: darkest at the
+ * centre, feathering to transparent at the rim (Muddy Pig Wash `.disc`). */
+.gesture-hint::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 48%;
+  width: clamp(186px, 58vw, 256px);
+  aspect-ratio: 6 / 5;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: radial-gradient(
+    closest-side,
+    rgba(20, 16, 12, 0.42),
+    rgba(20, 16, 12, 0.16) 52%,
+    rgba(20, 16, 12, 0) 100%
+  );
+  filter: blur(3px);
+  z-index: -1;
+  pointer-events: none;
+}
+
+.gesture-hint[data-modality='gyro']::before {
+  width: clamp(206px, 62vw, 272px);
+}
+
+.gesture-svg {
+  display: block;
+  width: clamp(132px, 34vw, 186px);
+  height: auto;
+  overflow: visible;
+}
+
+/* Dynamic device-form-factor sizing (phone / tablet / desktop). */
+.gesture-hint[data-device='phone'] .gesture-svg {
+  width: clamp(118px, 34vw, 150px);
+}
+
+.gesture-hint[data-device='tablet'] .gesture-svg {
+  width: clamp(136px, 26vw, 172px);
+}
+
+.gesture-hint[data-device='desktop'] .gesture-svg {
+  width: clamp(148px, 18vw, 192px);
+}
+
+/* Gyro scenes read best slightly larger: the device itself is the actor. */
+.gesture-hint[data-modality='gyro'] .gesture-svg {
+  width: clamp(162px, 42vw, 212px);
+}
+
+.gesture-flip-pointer,
+.gesture-flip-gyro {
+  width: clamp(134px, 34vw, 184px);
+}
+
+/* ---------------------------------------------------------------- actors --- */
+
+.gesture-actor-drag {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: sizzle-drag-glide 1.95s ease-in-out infinite;
+}
+
+/* Gyro drag: phone rocks around its lower pivot, no linear track slide. */
+.gesture-actor-rock {
+  transform-box: fill-box;
+  transform-origin: 50% 70%;
+  animation: sizzle-gyro-rock 1.9s ease-in-out infinite;
+}
+
+.gesture-gyro-arc {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: sizzle-gyro-arc 1.9s ease-in-out infinite;
+}
+
+.gesture-gyro-arc-left {
+  animation-delay: 0s;
+}
+
+.gesture-gyro-arc-right {
+  animation-delay: -0.95s;
+}
+
+.gesture-gyro-ticks {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: sizzle-gyro-ticks 1.9s ease-in-out infinite;
+}
+
+.gesture-actor-flick {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: sizzle-up-flick 1.75s cubic-bezier(0.32, 0.08, 0.22, 1) infinite;
+}
+
+/* Gyro flip: wind-up then crisp upward wrist flick with shake. */
+.gesture-actor-phone-flick {
+  transform-box: fill-box;
+  transform-origin: 75% 78%;
+  animation: sizzle-phone-flick 1.75s cubic-bezier(0.32, 0.08, 0.22, 1) infinite;
+}
+
+.gesture-gyro-shake {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: sizzle-gyro-shake 1.75s ease-out infinite;
+}
+
+.gesture-spark {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: sizzle-spark-pop 1.75s ease-out infinite;
+}
+
+.gesture-touch-pulse {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: sizzle-touch-pulse 1.95s ease-in-out infinite;
+}
+
+@keyframes sizzle-drag-glide {
+  0%,
+  100% {
+    transform: translate(-36px, -6px) rotate(-10deg);
+  }
+  50% {
+    transform: translate(36px, -6px) rotate(10deg);
+  }
+}
+
+@keyframes sizzle-gyro-rock {
+  0%,
+  100% {
+    transform: translate(-5px, 0) rotate(-15deg);
+  }
+  50% {
+    transform: translate(5px, 0) rotate(15deg);
+  }
+}
+
+@keyframes sizzle-gyro-arc {
+  0%,
+  100% {
+    opacity: 0.32;
+    transform: scale(0.94);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes sizzle-gyro-ticks {
+  0%,
+  100% {
+    opacity: 0.35;
+    transform: scale(0.86);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.04);
+  }
+}
+
+@keyframes sizzle-up-flick {
+  0%,
+  18% {
+    transform: translate(6px, 16px) rotate(8deg) scale(1);
+    opacity: 1;
+  }
+  62% {
+    transform: translate(-4px, -34px) rotate(-10deg) scale(1.04);
+    opacity: 1;
+  }
+  84% {
+    transform: translate(-4px, -36px) rotate(-10deg) scale(0.99);
+    opacity: 0.92;
+  }
+  100% {
+    transform: translate(6px, 16px) rotate(8deg) scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes sizzle-phone-flick {
+  0%,
+  18% {
+    transform: translate(0, 12px) rotate(10deg) scale(1);
+  }
+  38% {
+    transform: translate(-1px, 4px) rotate(2deg) scale(0.99);
+  }
+  60% {
+    transform: translate(-5px, -28px) rotate(-18deg) scale(1.03);
+  }
+  80% {
+    transform: translate(-5px, -32px) rotate(-22deg) scale(1);
+  }
+  90% {
+    transform: translate(-1px, -8px) rotate(-6deg) scale(1);
+  }
+  100% {
+    transform: translate(0, 12px) rotate(10deg) scale(1);
+  }
+}
+
+@keyframes sizzle-gyro-shake {
+  0%,
+  28%,
+  100% {
+    opacity: 0;
+    transform: translateY(4px) scale(0.94);
+  }
+  52% {
+    opacity: 1;
+    transform: translateY(-2px) scale(1.02);
+  }
+  76% {
+    opacity: 0.55;
+    transform: translateY(-4px) scale(1);
+  }
+}
+
+@keyframes sizzle-spark-pop {
+  0%,
+  42% {
+    opacity: 0;
+    transform: scale(0.5);
+  }
+  62% {
+    opacity: 1;
+    transform: scale(1.1);
+  }
+  86%,
+  100% {
+    opacity: 0;
+    transform: scale(0.85);
+  }
+}
+
+@keyframes sizzle-touch-pulse {
+  0%,
+  100% {
+    transform: scale(0.88);
+    opacity: 0.35;
+  }
+  50% {
+    transform: scale(1.18);
+    opacity: 0.55;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gesture-actor-drag,
+  .gesture-actor-rock,
+  .gesture-gyro-arc,
+  .gesture-gyro-ticks,
+  .gesture-actor-flick,
+  .gesture-actor-phone-flick,
+  .gesture-gyro-shake,
+  .gesture-spark,
+  .gesture-touch-pulse {
+    animation: none;
+  }
+}
+
+@media (max-height: 460px) {
+  .gesture-hint {
+    bottom: calc(var(--hud-bottom-h, 54px) + 8px);
+  }
+
+  .gesture-svg,
+  .gesture-hint[data-modality='gyro'] .gesture-svg {
+    width: 112px;
+  }
+
+  .gesture-hint::before,
+  .gesture-hint[data-modality='gyro']::before {
+    width: 168px;
+  }
+}

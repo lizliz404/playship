@@ -1,0 +1,476 @@
+/*
+ * Shell Kit (_system/shell-kit/shell.css)
+ * 100X Intro & Shell primitives built around Liz's Intro bar:
+ * impressive, captivating, eye-catching, interesting, tempting.
+ * Zero dependencies, GPU-composited motion, prefers-reduced-motion compliant.
+ */
+
+:root {
+  --sk-bg: #0b1018;
+  --sk-surface: rgba(16, 22, 34, 0.78);
+  --sk-surface-strong: rgba(16, 22, 34, 0.92);
+  --sk-border: rgba(255, 255, 255, 0.14);
+  --sk-text: #f7f4ec;
+  --sk-text-muted: rgba(247, 244, 236, 0.68);
+  --sk-accent: #ff6b2b;
+  --sk-accent-2: #ffd166;
+  --sk-accent-ink: #120c07;
+  --sk-danger: #ff4d4f;
+  --sk-font-display: "Barlow Condensed", "DIN Condensed", "PingFang SC", system-ui, sans-serif;
+  --sk-font-ui: "Inter", "PingFang SC", "Noto Sans SC", system-ui, -apple-system, sans-serif;
+  --sk-radius: 16px;
+  --sk-safe-top: env(safe-area-inset-top, 0px);
+  --sk-safe-right: env(safe-area-inset-right, 0px);
+  --sk-safe-bottom: env(safe-area-inset-bottom, 0px);
+  --sk-safe-left: env(safe-area-inset-left, 0px);
+  --sk-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --sk-ease-spring: cubic-bezier(0.22, 1.32, 0.36, 1);
+}
+
+/* -------------------------------------------------------------------------- */
+/* 1. t=0ms Themed Boot Curtain (zero black/white flash)                      */
+/* -------------------------------------------------------------------------- */
+
+.sk-curtain {
+  position: fixed;
+  inset: 0;
+  z-index: 9000;
+  display: grid;
+  place-items: center;
+  padding: max(24px, var(--sk-safe-top)) max(24px, var(--sk-safe-right))
+    max(24px, var(--sk-safe-bottom)) max(24px, var(--sk-safe-left));
+  background:
+    radial-gradient(62% 48% at 50% 42%, color-mix(in srgb, var(--sk-accent) 22%, transparent) 0%, transparent 72%),
+    var(--sk-bg);
+  color: var(--sk-text);
+  font-family: var(--sk-font-ui);
+  opacity: 1;
+  transform: scale(1);
+  transition:
+    opacity 420ms var(--sk-ease-out),
+    transform 420ms var(--sk-ease-out),
+    visibility 0s linear 420ms;
+  will-change: opacity, transform;
+}
+
+.sk-curtain[data-phase="revealing"],
+.sk-curtain[data-phase="dismissed"] {
+  opacity: 0;
+  transform: scale(1.035);
+  pointer-events: none;
+  visibility: hidden;
+}
+
+.sk-curtain__inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+  max-width: min(360px, 84vw);
+  text-align: center;
+}
+
+.sk-curtain__mark {
+  font-family: var(--sk-font-display);
+  font-size: clamp(2.1rem, 8vw, 3.6rem);
+  font-weight: 900;
+  letter-spacing: 0.04em;
+  line-height: 0.96;
+  text-transform: uppercase;
+  text-shadow: 0 8px 32px color-mix(in srgb, var(--sk-accent) 32%, transparent);
+  animation: sk-curtain-breathe 1.8s var(--sk-ease-out) infinite alternate;
+}
+
+.sk-curtain__tagline {
+  margin: 0;
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--sk-text-muted);
+}
+
+.sk-curtain__rail {
+  position: relative;
+  width: min(220px, 60vw);
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.14);
+  overflow: hidden;
+}
+
+.sk-curtain__fill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--sk-accent), var(--sk-accent-2));
+  transform-origin: left center;
+  transform: scaleX(var(--sk-progress, 0.08));
+  transition: transform 220ms var(--sk-ease-out);
+}
+
+@keyframes sk-curtain-breathe {
+  from {
+    transform: translateY(0) scale(1);
+    opacity: 0.9;
+  }
+  to {
+    transform: translateY(-3px) scale(1.02);
+    opacity: 1;
+  }
+}
+
+/* -------------------------------------------------------------------------- */
+/* 2. Kinetic Title & CTA Framing (live-canvas-behind-glass, zero wall text)  */
+/* -------------------------------------------------------------------------- */
+
+.sk-hero {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  padding:
+    max(28px, calc(var(--sk-safe-top) + 16px))
+    max(20px, calc(var(--sk-safe-right) + 16px))
+    max(34px, calc(var(--sk-safe-bottom) + 22px))
+    max(20px, calc(var(--sk-safe-left) + 16px));
+  pointer-events: none;
+  color: var(--sk-text);
+  font-family: var(--sk-font-ui);
+}
+
+/* Subtle edge vignette only — keeps the live canvas bright and tempting in center */
+.sk-hero::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(180deg, rgba(6, 9, 14, 0.42) 0%, transparent 28%, transparent 64%, rgba(6, 9, 14, 0.56) 100%);
+  pointer-events: none;
+}
+
+.sk-hero__top {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  text-align: center;
+  max-width: min(680px, 92vw);
+}
+
+.sk-hero__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  animation: sk-rise 520ms var(--sk-ease-out) both;
+}
+
+.sk-hero__title {
+  margin: 0;
+  font-family: var(--sk-font-display);
+  font-size: clamp(2.8rem, 11vw, 6.2rem);
+  font-weight: 900;
+  line-height: 0.9;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  text-shadow:
+    0 2px 0 rgba(0, 0, 0, 0.45),
+    0 18px 42px rgba(0, 0, 0, 0.55);
+  animation: sk-rise 620ms 60ms var(--sk-ease-spring) both;
+}
+
+.sk-hero__hook {
+  margin: 0;
+  font-size: clamp(0.95rem, 2.8vw, 1.15rem);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: rgba(247, 244, 236, 0.9);
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.65);
+  animation: sk-rise 640ms 120ms var(--sk-ease-out) both;
+}
+
+.sk-hero__bottom {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  pointer-events: none;
+}
+
+.sk-cta {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-width: min(240px, 72vw);
+  min-height: 54px;
+  padding: 14px 32px;
+  border: 0;
+  border-radius: 999px;
+  background: linear-gradient(135deg, var(--sk-accent), var(--sk-accent-2));
+  color: var(--sk-accent-ink);
+  font-family: var(--sk-font-display);
+  font-size: 1.35rem;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  pointer-events: auto;
+  overflow: hidden;
+  box-shadow:
+    0 12px 32px color-mix(in srgb, var(--sk-accent) 44%, transparent),
+    inset 0 2px 0 rgba(255, 255, 255, 0.45);
+  transition: transform 160ms var(--sk-ease-spring), box-shadow 200ms var(--sk-ease-out);
+  animation: sk-rise 660ms 180ms var(--sk-ease-spring) both;
+}
+
+.sk-cta::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 22%, rgba(255, 255, 255, 0.5) 48%, transparent 74%);
+  transform: translateX(-120%);
+  animation: sk-shimmer 3.4s 1s var(--sk-ease-out) infinite;
+  pointer-events: none;
+}
+
+.sk-cta:hover {
+  transform: translateY(-2px) scale(1.03);
+  box-shadow:
+    0 16px 40px color-mix(in srgb, var(--sk-accent) 56%, transparent),
+    inset 0 2px 0 rgba(255, 255, 255, 0.65);
+}
+
+.sk-cta:active {
+  transform: translateY(1px) scale(0.96);
+}
+
+.sk-cta:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 4px;
+}
+
+.sk-hero__micro {
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(247, 244, 236, 0.78);
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.75);
+}
+
+@keyframes sk-rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes sk-shimmer {
+  0%,
+  72% {
+    transform: translateX(-120%);
+  }
+  100% {
+    transform: translateX(130%);
+  }
+}
+
+/* -------------------------------------------------------------------------- */
+/* 3. Minimalist AAA Settings Drawer                                          */
+/* -------------------------------------------------------------------------- */
+
+.sk-sheet-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 8000;
+  display: grid;
+  place-items: center;
+  padding:
+    max(16px, var(--sk-safe-top))
+    max(16px, var(--sk-safe-right))
+    max(16px, var(--sk-safe-bottom))
+    max(16px, var(--sk-safe-left));
+  background: rgba(5, 8, 13, 0.56);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 200ms var(--sk-ease-out);
+}
+
+.sk-sheet-backdrop[data-open="true"] {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.sk-sheet {
+  width: min(360px, 92vw);
+  max-height: min(82vh, 620px);
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 20px;
+  border-radius: var(--sk-radius);
+  background: var(--sk-surface-strong);
+  border: 1px solid var(--sk-border);
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.56);
+  color: var(--sk-text);
+  font-family: var(--sk-font-ui);
+  transform: translateY(12px) scale(0.97);
+  transition: transform 240ms var(--sk-ease-out);
+}
+
+.sk-sheet-backdrop[data-open="true"] .sk-sheet {
+  transform: translateY(0) scale(1);
+}
+
+.sk-sheet__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.sk-sheet__title {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.sk-sheet__close {
+  min-width: 44px;
+  min-height: 44px;
+  border: 1px solid var(--sk-border);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--sk-text);
+  font-size: 1.15rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.sk-sheet__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 48px;
+}
+
+.sk-sheet__label {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--sk-text);
+}
+
+.sk-seg {
+  display: inline-flex;
+  padding: 3px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.sk-seg button {
+  min-width: 48px;
+  min-height: 36px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--sk-text-muted);
+  font: inherit;
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 140ms ease, color 140ms ease;
+}
+
+.sk-seg button[aria-pressed="true"] {
+  background: var(--sk-text);
+  color: #0b1018;
+}
+
+.sk-sheet__divider {
+  height: 1px;
+  background: var(--sk-border);
+  margin: 2px 0;
+}
+
+.sk-sheet__actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.sk-btn {
+  min-height: 48px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--sk-border);
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--sk-text);
+  font: inherit;
+  font-size: 0.88rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 120ms ease, background 140ms ease;
+}
+
+.sk-btn:hover {
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.sk-btn:active {
+  transform: scale(0.97);
+}
+
+.sk-btn--accent {
+  background: var(--sk-accent);
+  border-color: transparent;
+  color: var(--sk-accent-ink);
+}
+
+.sk-btn--accent:hover {
+  filter: brightness(1.06);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sk-curtain,
+  .sk-curtain__mark,
+  .sk-curtain__fill,
+  .sk-hero__eyebrow,
+  .sk-hero__title,
+  .sk-hero__hook,
+  .sk-cta,
+  .sk-cta::after,
+  .sk-sheet-backdrop,
+  .sk-sheet {
+    animation: none !important;
+    transition-duration: 1ms !important;
+  }
+}

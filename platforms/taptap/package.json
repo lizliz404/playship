@@ -1,0 +1,12 @@
+{
+  "name": "studio-taptap-play-kit",
+  "private": true,
+  "type": "module",
+  "description": "Studio TapTap Play kit: pinned official taptap-play.mjs CLI, zero-dependency feed runtime bridge, and mechanical verification gates.",
+  "scripts": {
+    "test": "node --test test/*.test.mjs"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.59.0"
+  }
+}

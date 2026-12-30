@@ -1,0 +1,140 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/playship/playship/main/packages/cli/game.manifest.schema.json",
+  "title": "playship Game Manifest",
+  "description": "Declarative per-game manifest consumed by playship CLI and viteTargetPlugin.mjs.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "title", "targets"],
+  "properties": {
+    "$schema": {
+      "type": "string",
+      "description": "Optional schema pointer."
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]*$",
+      "description": "Canonical kebab-case game identifier matching repo dir or slug."
+    },
+    "title": {
+      "type": "object",
+      "required": ["en"],
+      "additionalProperties": false,
+      "properties": {
+        "en": { "type": "string", "minLength": 1 },
+        "zh-CN": { "type": "string", "minLength": 1 }
+      }
+    },
+    "entry": {
+      "type": "string",
+      "default": "./src/main.ts",
+      "description": "Primary ES module entry script referenced in index.html."
+    },
+    "orientation": {
+      "type": "string",
+      "enum": ["portrait", "landscape", "any"],
+      "default": "any"
+    },
+    "theme": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "bg": { "type": "string", "pattern": "^#[0-9a-fA-F]{3,8}$" },
+        "accent": { "type": "string", "pattern": "^#[0-9a-fA-F]{3,8}$" },
+        "text": { "type": "string", "pattern": "^#[0-9a-fA-F]{3,8}$" }
+      }
+    },
+    "targets": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": false,
+      "properties": {
+        "web": { "$ref": "#/$defs/targetConfig" },
+        "taptap": { "$ref": "#/$defs/sandboxTargetConfig" },
+        "toy": { "$ref": "#/$defs/sandboxTargetConfig" },
+        "wechat": { "$ref": "#/$defs/sandboxTargetConfig" },
+        "douyin": { "$ref": "#/$defs/sandboxTargetConfig" }
+      }
+    },
+    "hub": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "enabled": { "type": "boolean", "default": true },
+        "host": { "type": "boolean", "default": false },
+        "slug": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$" },
+        "dest": { "type": "string", "description": "Relative path inside the hub host repo (default: public/play/<slug>)." },
+        "syncScript": { "type": "string", "description": "npm script name for hub sync (default: sync:hub)." }
+      }
+    },
+    "critic": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "scenario": { "type": "string", "description": "Scenario file path relative to the game repo or critic/scenarios/." },
+        "presets": {
+          "type": "array",
+          "items": { "type": "string", "enum": ["mobile", "desktop"] },
+          "uniqueItems": true
+        },
+        "durationSec": { "type": "number", "minimum": 5, "maximum": 180 },
+        "url": { "type": "string", "format": "uri" }
+      }
+    },
+    "sandbox": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "stripJunk": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "Extra filenames to delete from sandbox dist directories."
+        },
+        "disableExternalShare": { "type": "boolean", "default": true }
+      }
+    },
+    "docs": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "required": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "targetConfig": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "enabled": { "type": "boolean", "default": true },
+        "dir": { "type": "string" },
+        "buildScript": { "type": "string" },
+        "verifyScript": { "type": "string" },
+        "packScript": { "type": "string" },
+        "outDir": { "type": "string" }
+      }
+    },
+    "sandboxTargetConfig": {
+      "allOf": [
+        { "$ref": "#/$defs/targetConfig" },
+        {
+          "type": "object",
+          "properties": {
+            "sdkUrl": { "type": "string" },
+            "injectFeedAnchor": { "type": "boolean" },
+            "i18nScript": { "type": "string" },
+            "disableExternalShare": { "type": "boolean", "default": true },
+            "extraHead": { "type": "array", "items": { "type": "string" } },
+            "extraBodyStart": { "type": "array", "items": { "type": "string" } },
+            "extraBodyEnd": { "type": "array", "items": { "type": "string" } },
+            "copyFiles": { "type": "array", "items": { "type": "string" } },
+            "stripJunk": { "type": "array", "items": { "type": "string" } }
+          }
+        }
+      ]
+    }
+  }
+}

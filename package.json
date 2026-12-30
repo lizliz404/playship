@@ -1,0 +1,46 @@
+{
+  "name": "playship",
+  "version": "0.1.0",
+  "description": "Build once. Ship HTML5 / Three.js / Canvas games to Web, WeChat Mini-Game, Douyin Xiaozhan, Bilibili Toy & TapTap Play — with a Multimodal Cold-Start Critic.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Liz",
+  "engines": {
+    "node": ">=22.6.0"
+  },
+  "bin": {
+    "playship": "./bin/playship.mjs"
+  },
+  "exports": {
+    "./cli": "./packages/cli/playship.mjs",
+    "./vite": "./packages/cli/viteTargetPlugin.mjs",
+    "./host-kit": "./packages/host-kit/index.ts",
+    "./shell-kit": "./packages/shell-kit/index.ts",
+    "./viewport-kit": "./packages/viewport-kit/adaptiveViewport.ts",
+    "./gesture-kit": "./packages/gesture-kit/gestureHintKit.ts",
+    "./platforms/douyin": "./platforms/douyin/runtime/index.ts",
+    "./platforms/bilibili-toy": "./platforms/bilibili-toy/runtime/index.ts",
+    "./platforms/taptap": "./platforms/taptap/runtime/index.ts",
+    "./platforms/wechat": "./platforms/wechat/runtime/index.ts"
+  },
+  "scripts": {
+    "test": "npm run test:cli && npm run test:packages && npm run test:platforms",
+    "test:cli": "node --test packages/cli/playship.test.mjs",
+    "test:packages": "node --experimental-strip-types --test packages/host-kit/hostBridge.test.ts packages/shell-kit/shellKit.test.ts packages/viewport-kit/adaptiveViewport.test.ts packages/gesture-kit/gestureHintKit.test.ts",
+    "test:platforms": "node --test platforms/wechat/test/*.test.mjs platforms/taptap/test/*.test.mjs platforms/bilibili-toy/test/*.test.mjs && node --experimental-strip-types --test platforms/douyin/test/*.test.mjs",
+    "verify:hygiene": "node scripts/verify-hygiene.mjs",
+    "status": "node bin/playship.mjs status"
+  },
+  "keywords": [
+    "html5-games",
+    "threejs",
+    "canvas",
+    "wechat-minigame",
+    "douyin",
+    "bilibili-toy",
+    "taptap",
+    "game-dev",
+    "agent-native",
+    "multimodal-critic"
+  ]
+}
