@@ -3,6 +3,7 @@ import test from 'node:test';
 import {
   MemoryCoachStorage,
   buildCutoutPath,
+  dragPreview,
   createCoachEngine,
   createConditionalTipRegistry,
   createNudgeTracker,
@@ -182,6 +183,19 @@ test('ConditionalTipRegistry enforces per-run dedupe, cooldown and lifetime cap'
   clock = 20000;
   assert.equal(registry.evaluate(coach), null);
   assert.deepEqual(fired, ['stuck#1', 'stuck#2']);
+});
+
+test('drag preview has a stationary grip, a bounded pull and a silent return', () => {
+  const samples = Array.from({ length: 101 }, (_, i) => dragPreview(i / 100));
+  assert.ok(samples.every(x => x >= 0 && x <= 1));
+  assert.ok(samples.slice(0, 23).every(x => x === 0));
+  assert.ok(samples.slice(52, 64).every(x => x === 1));
+  assert.ok(samples.slice(79).every(x => x === 0));
+  assert.ok(samples.slice(1, 53).every((x, i) => x >= samples[i]!));
+  assert.ok(samples.slice(64).every((x, i) => x <= samples[i + 63]!));
+  assert.equal(dragPreview(Number.NaN), 0);
+  assert.equal(dragPreview(-0.5), 0);
+  assert.equal(dragPreview(1.5), 0);
 });
 
 test('NudgeTracker throttles rapid triggers and buildCutoutPath clamps radius', () => {

@@ -581,6 +581,113 @@ export function triggerNudgePair(
   return true;
 }
 
+/** Five-beat one-way drag rehearsal (approach, grip, pull, release, silent reset). */
+export function dragPreview(progress: number): number {
+  if (!Number.isFinite(progress) || progress <= 0.22 || progress >= 0.79) return 0;
+  const smooth = (x: number) => x * x * (3 - 2 * x);
+  if (progress < 0.52) return smooth((progress - 0.22) / 0.30);
+  if (progress < 0.63) return 1;
+  return 1 - smooth((progress - 0.63) / 0.16);
+}
+
+export type DragCueDirection = 'left' | 'right' | 'up' | 'down';
+
+export interface DragCueOptions {
+  readonly dir?: DragCueDirection;
+  readonly input?: 'auto' | 'touch' | 'mouse';
+}
+
+export interface DragCueHandle {
+  input(kind: string): void;
+  setDirection(dir: DragCueDirection): void;
+  /** Returns normalized 0..1 pull progress synced to the live CSS animation. */
+  preview(): number;
+  destroy(): void;
+}
+
+const DRAG_CUE_SVG =
+  '<svg class="ck-drag" viewBox="0 0 184 96" aria-hidden="true" fill="none" stroke-linecap="round" stroke-linejoin="round">' +
+  // Bold sticker track: ink shadow pass -> vibrant gold core -> marching cream flow dashes
+  '<path d="M132 36H20m18-16L20 36l18 16" stroke="#14171a" stroke-width="14"/>' +
+  '<path d="M132 36H20m18-16L20 36l18 16" stroke="#ffd136" stroke-width="6.5"/>' +
+  '<path class="ck-flow" d="M126 36H28" stroke="#fff9eb" stroke-width="2.6" stroke-dasharray="6 14" opacity=".68"/>' +
+  '<path class="ck-streak" d="M128 36H34" stroke="#fff9eb" stroke-width="4" stroke-dasharray="22 108"/>' +
+  // Press-down contact ring at grip point & arrival halo at arrowhead
+  '<circle class="ck-contact" cx="132" cy="36" r="19" stroke="#fff9eb" stroke-width="4.5"/>' +
+  '<circle class="ck-release" cx="20" cy="36" r="14" stroke="#ffd136" stroke-width="3.5"/>' +
+  // Comic spark burst at arrival tip (Sizzle/gesture-kit vocabulary)
+  '<g class="ck-flick">' +
+  '<path d="M14 17 7 8m20 2 1-9M9 28l-8-1" stroke="#14171a" stroke-width="8"/>' +
+  '<path d="M14 17 7 8" stroke="#ff6650" stroke-width="3.8"/>' +
+  '<path d="M27 10l1-9" stroke="#ffd136" stroke-width="3.8"/>' +
+  '<path d="M9 28l-8-1" stroke="#fff9eb" stroke-width="3.8"/>' +
+  '</g>' +
+  // Input-adaptive actor anchored at fingertip/button pivot (132, 36)
+  '<g class="ck-pull"><g class="ck-wrist">' +
+  '<g class="ck-touch" stroke-linejoin="round" stroke-linecap="round">' +
+  '<path d="M126 57V36a6 6 0 0 1 12 0v11q6-4 11 2 6-2 10 4 8-1 8 6v7q0 10-9 18h-26l-19-23q-4-8 4-10 4-1 9 6Z" fill="#fff9eb" stroke="#fff9eb" stroke-width="8"/>' +
+  '<path d="M126 57V36a6 6 0 0 1 12 0v11q6-4 11 2 6-2 10 4 8-1 8 6v7q0 10-9 18h-26l-19-23q-4-8 4-10 4-1 9 6Z" fill="#fff9eb" stroke="#14171a" stroke-width="3.4"/>' +
+  '<path d="M138 47v8m11-6v8m10-4v7" stroke="#14171a" stroke-width="2.8"/>' +
+  '<rect class="ck-nail" x="129" y="32.5" width="6" height="8" rx="3" fill="#ff6650"/>' +
+  '</g>' +
+  '<g class="ck-mouse" stroke-linejoin="round" stroke-linecap="round">' +
+  '<rect x="118" y="20" width="40" height="58" rx="20" fill="#fff9eb" stroke="#fff9eb" stroke-width="8"/>' +
+  '<rect x="118" y="20" width="40" height="58" rx="20" fill="#fff9eb" stroke="#14171a" stroke-width="3.4"/>' +
+  '<path class="ck-click" d="M138 20a20 20 0 0 0-20 20v6h20Z" fill="#ff6650" stroke="#14171a" stroke-width="3"/>' +
+  '<path d="M138 20v26m-20 0h40" stroke="#14171a" stroke-width="3"/>' +
+  '<rect x="135" y="30" width="6" height="11" rx="3" fill="#fff9eb" stroke="#14171a" stroke-width="2.6"/>' +
+  '</g>' +
+  '</g></g></svg>';
+
+/**
+ * Wordless, input-adaptive drag cue sticker. Switches live between touch hand
+ * and desktop mouse on pointerdown, and exposes `preview()` so worlds can move
+ * the real target object in lockstep during rehearsal without scoring.
+ */
+export function mountDragCue(host: HTMLElement, options: DragCueOptions = {}): DragCueHandle {
+  const initialMode = options.input && options.input !== 'auto'
+    ? options.input
+    : (typeof matchMedia === 'function' && matchMedia('(pointer: coarse)').matches ? 'touch' : 'mouse');
+  host.classList.add('ck-drag-host');
+  host.dataset.ckDir = options.dir ?? 'left';
+  host.dataset.ckInput = initialMode;
+  host.innerHTML = DRAG_CUE_SVG;
+
+  const actor = host.querySelector('.ck-pull');
+  const listeners = new AbortController();
+
+  const setInput = (kind: string): void => {
+    host.dataset.ckInput = kind === 'touch' || kind === 'pen' ? 'touch' : 'mouse';
+  };
+
+  if (typeof window !== 'undefined' && (!options.input || options.input === 'auto')) {
+    window.addEventListener(
+      'pointerdown',
+      (ev) => setInput(ev.pointerType),
+      { capture: true, passive: true, signal: listeners.signal },
+    );
+  }
+
+  return {
+    input: setInput,
+    setDirection(dir) {
+      host.dataset.ckDir = dir;
+    },
+    preview() {
+      const anim = actor?.getAnimations?.()[0];
+      const progress = anim?.effect?.getComputedTiming?.().progress;
+      return typeof progress === 'number' && Number.isFinite(progress) ? dragPreview(progress) : 0;
+    },
+    destroy() {
+      listeners.abort();
+      host.innerHTML = '';
+      host.classList.remove('ck-drag-host', 'ck-nudge-right', 'ck-nudge-wrong');
+      delete host.dataset.ckInput;
+      delete host.dataset.ckDir;
+    },
+  };
+}
+
 /* ---------------- SVG cutout helper (zero seams) ---------------- */
 
 export function buildCutoutPath(
@@ -659,7 +766,9 @@ export function mountCoachOverlay(
   };
   const onAnimEnd = (event: AnimationEvent): void => {
     if (event.animationName === 'ckNudgeWrong') (event.target as Element)?.classList.remove('ck-nudge-wrong');
-    if (event.animationName === 'ckNudgeRight') (event.target as Element)?.classList.remove('ck-nudge-right');
+    if (event.animationName === 'ckNudgeRight' || event.animationName === 'ckNudgeSticker') {
+      (event.target as Element)?.classList.remove('ck-nudge-right');
+    }
   };
 
   window.addEventListener('pointerdown', onPointerDown, true);

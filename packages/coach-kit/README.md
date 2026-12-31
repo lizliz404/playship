@@ -14,8 +14,8 @@ Classic puzzle micro-coaching combines four verbs (`action`, `note`, `point`, `r
 
 ## Files
 
-- `coachKit.ts` — pure TS state machine, `SeenStore`, `ConditionalTipRegistry`, `NudgeTracker`, `buildCutoutPath`, and optional DOM overlay adapter.
-- `coach-kit.css` — overlay, cutout ring, hand bob, `--ck-tx`-clamped bubble, nudge keyframes, and `prefers-reduced-motion` fallbacks.
+- `coachKit.ts` — pure TS state machine, `SeenStore`, `ConditionalTipRegistry`, `NudgeTracker`, `buildCutoutPath`, wordless input-adaptive `mountDragCue` + `dragPreview` rehearsal curve, and optional DOM overlay adapter.
+- `coach-kit.css` — overlay, cutout ring, hand bob, `--ck-tx`-clamped bubble, input-adaptive drag-cue choreography (approach, press, pull, release burst, silent reset), sticker/box nudge keyframes, and `prefers-reduced-motion` fallbacks.
 - `coachKit.test.ts` — Node-runnable unit tests.
 - `sync.mjs` — vendor into a game repo with SHA-256 drift checking.
 - `index.ts` — package barrel export.

@@ -1,6 +1,11 @@
 export {
   MemoryCoachStorage,
   buildCutoutPath,
+  dragPreview,
+  mountDragCue,
+  type DragCueDirection,
+  type DragCueHandle,
+  type DragCueOptions,
   createBrowserCoachStorage,
   createCoachEngine,
   createConditionalTipRegistry,
