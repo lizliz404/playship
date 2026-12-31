@@ -82,7 +82,7 @@ Before asking a human to review any game's entry screen, verify all five dimensi
 2. **Captivating** — Live animated canvas behind glass; never block the center viewport with a dim opaque modal slab.
 3. **Eye-catching** — Clear focal hierarchy with high-contrast kinetic title and `>= 48px` primary CTA.
 4. **Interesting** — Zero wall-of-text: eyebrow `<= 4` words, hook `<= 10` words, CTA `<= 4` words (`buildIntroHeroSpec()` enforces this).
-5. **Tempting** — Tactile spring hover/press feedback, subtle shimmer sweep, and immediate first-action affordance via `packages/gesture-kit`.
+5. **Tempting** — Tactile spring hover/press feedback, subtle shimmer sweep, and immediate first-action affordance via `packages/gesture-kit` (and optional progressive micro-coaching via `packages/coach-kit`).
 
 ## Standards Reference
 

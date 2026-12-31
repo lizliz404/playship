@@ -18,6 +18,7 @@
     "./shell-kit": "./packages/shell-kit/index.ts",
     "./viewport-kit": "./packages/viewport-kit/adaptiveViewport.ts",
     "./gesture-kit": "./packages/gesture-kit/gestureHintKit.ts",
+    "./coach-kit": "./packages/coach-kit/index.ts",
     "./platforms/douyin": "./platforms/douyin/runtime/index.ts",
     "./platforms/bilibili-toy": "./platforms/bilibili-toy/runtime/index.ts",
     "./platforms/taptap": "./platforms/taptap/runtime/index.ts",
@@ -26,7 +27,7 @@
   "scripts": {
     "test": "npm run test:cli && npm run test:packages && npm run test:platforms",
     "test:cli": "node --test packages/cli/playship.test.mjs",
-    "test:packages": "node --experimental-strip-types --test packages/host-kit/hostBridge.test.ts packages/shell-kit/shellKit.test.ts packages/viewport-kit/adaptiveViewport.test.ts packages/gesture-kit/gestureHintKit.test.ts",
+    "test:packages": "node --experimental-strip-types --test packages/host-kit/hostBridge.test.ts packages/shell-kit/shellKit.test.ts packages/viewport-kit/adaptiveViewport.test.ts packages/gesture-kit/gestureHintKit.test.ts packages/coach-kit/coachKit.test.ts",
     "test:platforms": "node --test platforms/wechat/test/*.test.mjs platforms/taptap/test/*.test.mjs platforms/bilibili-toy/test/*.test.mjs && node --experimental-strip-types --test platforms/douyin/test/*.test.mjs",
     "verify:hygiene": "node scripts/verify-hygiene.mjs",
     "status": "node bin/playship.mjs status"
