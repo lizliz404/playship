@@ -11,6 +11,7 @@ export type GameHostTarget =
   | 'toy'
   | 'douyin'
   | 'wechat'
+  | 'crazygames'
   | 'critic';
 
 export type GameRunResult = 'win' | 'loss' | 'draw' | 'completed';

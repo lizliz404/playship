@@ -53,7 +53,8 @@
         "taptap": { "$ref": "#/$defs/sandboxTargetConfig" },
         "toy": { "$ref": "#/$defs/sandboxTargetConfig" },
         "wechat": { "$ref": "#/$defs/sandboxTargetConfig" },
-        "douyin": { "$ref": "#/$defs/sandboxTargetConfig" }
+        "douyin": { "$ref": "#/$defs/sandboxTargetConfig" },
+        "crazygames": { "$ref": "#/$defs/sandboxTargetConfig" }
       }
     },
     "hub": {

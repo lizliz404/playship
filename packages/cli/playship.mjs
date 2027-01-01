@@ -34,6 +34,7 @@ const TARGET_DIR_MAP = {
   toy: 'bilibili-toy',
   wechat: 'wechat-minigame',
   douyin: 'douyin-xiaozhan',
+  crazygames: 'crazygames',
 };
 
 const DOC_FILES = ['README.md', 'DESIGN.md', 'ONTOLOGY.md', 'IA.md', 'KERNEL.md'];
@@ -53,7 +54,7 @@ Commands:
 
 Options:
   --all                 Apply command to all matching games
-  --target <name>       web | taptap | toy | wechat | douyin (default: web)
+  --target <name>       web | taptap | toy | wechat | douyin | crazygames (default: web)
   --preset <name>       mobile | desktop for critic (default: mobile)
   --out <path.mp4>      Output path for critic
   --dir <path>          Workspace directory to scan (default: current directory)
@@ -228,6 +229,12 @@ export function inspectGame(gameDir, workspaceRoot = DEFAULT_WORKSPACE_ROOT, hub
       scripts['build:douyin'] ||
       scripts['verify:douyin'],
     ),
+    crazygames: Boolean(
+      manifest?.targets?.crazygames?.enabled ||
+      existsSync(join(gameDir, TARGET_DIR_MAP.crazygames)) ||
+      scripts['build:crazygames'] ||
+      scripts['verify:crazygames'],
+    ),
   };
 
   const hosts = hubHosts ?? detectHubHosts(workspaceRoot);
@@ -336,7 +343,7 @@ export function formatStatusTable(games) {
     lines.push(row.join(' '));
   }
 
-  const summary = `\nTotal: ${games.length} games | verify:all=${games.filter((g) => g.hasVerifyAll).length} | manifest=${games.filter((g) => g.hasManifest).length} | taptap=${games.filter((g) => g.targets.taptap).length} | toy=${games.filter((g) => g.targets.toy).length} | wechat=${games.filter((g) => g.targets.wechat).length} | douyin=${games.filter((g) => g.targets.douyin).length} | critic=${games.filter((g) => g.criticScenario).length}`;
+  const summary = `\nTotal: ${games.length} games | verify:all=${games.filter((g) => g.hasVerifyAll).length} | manifest=${games.filter((g) => g.hasManifest).length} | taptap=${games.filter((g) => g.targets.taptap).length} | toy=${games.filter((g) => g.targets.toy).length} | wechat=${games.filter((g) => g.targets.wechat).length} | douyin=${games.filter((g) => g.targets.douyin).length} | crazygames=${games.filter((g) => g.targets.crazygames).length} | critic=${games.filter((g) => g.criticScenario).length}`;
   return lines.join('\n') + summary;
 }
 
@@ -393,6 +400,14 @@ export function planCommand(command, game, opts = {}) {
         cwd: game.dir,
       };
     }
+    if (target === 'crazygames') {
+      if (s['verify:crazygames']) return { cmd: pm, args: ['run', 'verify:crazygames'], cwd: game.dir };
+      return {
+        cmd: process.execPath,
+        args: [resolveKitEntry('platforms/crazygames/cg.mjs'), 'verify', join(game.dir, 'crazygames')],
+        cwd: game.dir,
+      };
+    }
   }
 
   if (command === 'build') {
@@ -407,7 +422,7 @@ export function planCommand(command, game, opts = {}) {
   }
 
   if (command === 'pack') {
-    if (target === 'web') return { skipped: true, reason: 'pack requires a sandbox target (taptap|toy|wechat|douyin)' };
+    if (target === 'web') return { skipped: true, reason: 'pack requires a sandbox target (taptap|toy|wechat|douyin|crazygames)' };
     if (!game.targets[target]) return { skipped: true, reason: `no ${target} target` };
     const packScript = `pack:${target}`;
     if (s[packScript]) return { cmd: pm, args: ['run', packScript], cwd: game.dir };
@@ -417,6 +432,7 @@ export function planCommand(command, game, opts = {}) {
       toy: 'platforms/bilibili-toy/toy-kit.mjs',
       wechat: 'platforms/wechat/wx.mjs',
       douyin: 'platforms/douyin/dy.mjs',
+      crazygames: 'platforms/crazygames/cg.mjs',
     };
     const subDir = TARGET_DIR_MAP[target];
     return {
