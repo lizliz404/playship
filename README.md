@@ -2,9 +2,9 @@
 
 # `playship`
 
-**Ship one web game cleanly across Web, Bilibili Toy, TapTap Play, Douyin Xiaozhan, and WeChat Mini-Game — zero bloat, pure TypeScript kits, real audiovisual QA.**
+**One HTML5 game. Five targets. Zero runtime dependencies.**
 
-*一次开发，五端发布。专为 HTML5 / Three.js / Canvas 游戏打造的零依赖多端工程套件与冷启动音画评审器。*
+*一次开发，五端发布。面向 HTML5 / Three.js / Canvas 游戏的零依赖多端工程套件与冷启动音画评审器。*
 
 <p>
   <a href="#60-second-quickstart"><img src="https://img.shields.io/badge/node-%3E%3D22.6-2ea043?style=flat-square" alt="Node >= 22.6" /></a>
@@ -35,28 +35,28 @@ Shipping a web game to **one** mini-game sandbox means fighting safe-area capsul
 
 ```mermaid
 flowchart LR
-    Core["Game Core\n(HTML5 / Three.js / Canvas 2D)"]
+    Core["Game Core<br/>(HTML5 / Three.js / Canvas 2D)"]
 
     subgraph Kits["Pure TypeScript Kits (packages/)"]
-        Host["host-kit\nGameHost Contract"]
-        VP["viewport-kit\nAdaptive Safe-Area Solver"]
-        Shell["shell-kit\nBoot Curtain · Intro · Settings"]
-        Gest["gesture-kit\nWordless Diegetic Hints"]
-        Coach["coach-kit\nMicro-Coaching & Drag Cue"]
-        Share["share-kit\nReceipt · Dither · GIF Transport"]
+        Host["host-kit<br/>GameHost Contract"]
+        VP["viewport-kit<br/>Adaptive Safe-Area Solver"]
+        Shell["shell-kit<br/>Boot Curtain · Intro · Settings"]
+        Gest["gesture-kit<br/>Wordless Diegetic Hints"]
+        Coach["coach-kit<br/>Micro-Coaching & Drag Cue"]
+        Share["share-kit<br/>Receipt · Dither · GIF Transport"]
     end
 
-    CLI["playship CLI & Vite Plugin\nbin/playship.mjs · viteTargetPlugin.mjs"]
+    CLI["playship CLI & Vite Plugin<br/>bin/playship.mjs · viteTargetPlugin.mjs"]
 
     subgraph Targets["Platform Adapters (platforms/)"]
         Web["Web / Portal Hub"]
-        Toy["Bilibili Toy\ntoy-kit.mjs"]
-        Tap["TapTap Play\ntap.mjs"]
-        DY["Douyin Xiaozhan\ndy.mjs"]
-        WX["WeChat Mini-Game\nwx.mjs"]
+        Toy["Bilibili Toy<br/>toy-kit.mjs"]
+        Tap["TapTap Play<br/>tap.mjs"]
+        DY["Douyin Xiaozhan<br/>dy.mjs"]
+        WX["WeChat Mini-Game<br/>wx.mjs"]
     end
 
-    Critic["Cold-Start Critic\ncritic/record-playthrough.mjs\n(Synced H.264 + AAC MP4)"]
+    Critic["Cold-Start Critic<br/>critic/record-playthrough.mjs<br/>(Synced H.264 + AAC MP4)"]
 
     Core --> Host & VP & Shell & Gest & Coach & Share
     Kits --> CLI
@@ -108,8 +108,10 @@ npm run verify
 
 ### 2. Inspect, verify, and pack a game workspace
 
+A workspace is any directory whose game repos are its immediate subdirectories, each with a `package.json` (and optionally a `game.manifest.json`). The `./my-games` path below is a placeholder for your own workspace.
+
 ```bash
-# Scan a directory of game repos (or pass no --dir to inspect cwd)
+# Scan your workspace (or omit --dir to scan the current directory)
 node bin/playship.mjs status --dir ./my-games
 
 # Run target-specific mechanical verification gates
@@ -122,6 +124,7 @@ node bin/playship.mjs verify my-game --dir ./my-games --target wechat
 node bin/playship.mjs pack my-game --dir ./my-games --target douyin --dry-run
 
 # Record a real mobile Cold-Start Critic audiovisual playthrough
+# (requires Playwright and ffmpeg on PATH; see critic/README.md)
 node critic/record-playthrough.mjs \
   --dist ./my-games/my-game/dist \
   --preset mobile \
@@ -259,7 +262,7 @@ Every sandbox adapter shares the same symmetric CLI verbs: **`verify` · `sync [
 
 ## Cold-Start Multimodal Critic
 
-Passing `tsc`, `0 console errors`, and desktop screenshots still lets piercing BGM, janky curves, cramped mobile layouts, and confusing first-5-second UX ship to players.
+Passing typechecks, `0 console errors`, and desktop screenshots still lets piercing BGM, janky curves, cramped mobile layouts, and confusing first-5-second UX ship to players.
 
 [`critic/record-playthrough.mjs`](critic/record-playthrough.mjs) injects a pre-load `AudioContext` destination tap (`GainNode` → `MediaStreamAudioDestinationNode` → Opus WebM, zero `ScriptProcessorNode` crackle) alongside CDP `Page.startScreencast`, mixes exact-length 48 kHz stereo PCM audio, and muxes a wall-clock-synced H.264 + AAC MP4 (`+faststart`) verified with `ffprobe` and `ffmpeg -af volumedetect`.
 
