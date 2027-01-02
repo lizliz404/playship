@@ -1,4 +1,4 @@
-import { realpathSync } from 'node:fs';
+import { copyFileSync, existsSync, realpathSync } from 'node:fs';
 import { dirname, join , resolve} from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseArgs, resolveAppAndDist, resolvePath } from './scripts/kit-utils.mjs';
@@ -6,6 +6,28 @@ import { runVendorCli } from './scripts/taptap-cli.mjs';
 import { spawnSync } from 'node:child_process';
 
 const kitDir = dirname(fileURLToPath(import.meta.url));
+const PROJECT_FILES = ['.taptap-play.json', '.xd-games.json'];
+
+// The official CLI stores the game link (game ID, code, url, base) in the publish
+// folder's project file. Built dist folders are disposable (gitignored, wiped by
+// build scripts), so keep a copy in the app source folder and hydrate it back
+// before every network command; otherwise publish treats a rebuilt folder as a
+// brand-new game and creates duplicates.
+export function hydrateProjectLink(appRoot, distDir) {
+  if (!appRoot || !distDir || resolve(appRoot) === resolve(distDir)) return;
+  for (const name of PROJECT_FILES) {
+    const src = join(appRoot, name);
+    if (existsSync(src)) copyFileSync(src, join(distDir, name));
+  }
+}
+
+export function persistProjectLink(appRoot, distDir) {
+  if (!appRoot || !distDir || resolve(appRoot) === resolve(distDir)) return;
+  for (const name of PROJECT_FILES) {
+    const src = join(distDir, name);
+    if (existsSync(src)) copyFileSync(src, join(appRoot, name));
+  }
+}
 const HELP = `TapTap Play studio kit (symmetry with wechat/wx.mjs, bilibili-toy/toy-kit.mjs, douyin/dy.mjs)
 
 Usage:
@@ -52,9 +74,12 @@ export function main(argv = process.argv.slice(2)) {
     case 'status':
     case 'model':
     case 'stats': {
-      const target = rest[0] && !rest[0].startsWith('--') ? resolveAppAndDist(rest[0], 'taptap-play').distDir : null;
-      const forward = target ? [command, target, ...rest.slice(1)] : [command, ...rest];
-      return runVendorCli(forward).status ?? 1;
+      const resolved = rest[0] && !rest[0].startsWith('--') ? resolveAppAndDist(rest[0], 'taptap-play') : null;
+      if (resolved) hydrateProjectLink(resolved.appRoot, resolved.distDir);
+      const forward = resolved ? [command, resolved.distDir, ...rest.slice(1)] : [command, ...rest];
+      const status = runVendorCli(forward).status ?? 1;
+      if (resolved && (command === 'status' || command === 'model')) persistProjectLink(resolved.appRoot, resolved.distDir);
+      return status;
     }
     case 'cover': {
       if (rest.length < 2) {
@@ -79,7 +104,8 @@ export function main(argv = process.argv.slice(2)) {
         console.error('Usage: node tap.mjs publish <game-dir|dist-dir> (--dry-run | --confirm)');
         return 1;
       }
-      const { distDir } = resolveAppAndDist(target, 'taptap-play');
+      const { appRoot, distDir } = resolveAppAndDist(target, 'taptap-play');
+      hydrateProjectLink(appRoot, distDir);
       const verifyExit = runScript('verify-taptap-studio.mjs', [target]);
       if (verifyExit !== 0) return verifyExit;
       if (flags['dry-run'] || !flags.confirm) {
@@ -97,7 +123,9 @@ export function main(argv = process.argv.slice(2)) {
       if (flags['submit-review']) forward.push('--submit-review');
       if (flags.json) forward.push('--json');
       if (flags['no-wait']) forward.push('--no-wait');
-      return runVendorCli(forward).status ?? 1;
+      const status = runVendorCli(forward).status ?? 1;
+      persistProjectLink(appRoot, distDir);
+      return status;
     }
     case 'login':
     case 'whoami':

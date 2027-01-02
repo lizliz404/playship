@@ -79,3 +79,27 @@ test('verifyProject catches missing anchor, analytics leak, forbidden ext, and p
     rmSync(dir, { recursive: true, force: true });
   }
 });
+
+test('project link survives a rebuilt dist: hydrate from app source and persist back', async () => {
+  const { hydrateProjectLink, persistProjectLink } = await import('../tap.mjs');
+  const dir = mkdtempSync(join(tmpdir(), 'tap-link-'));
+  try {
+    const appRoot = join(dir, 'taptap-play');
+    const distDir = join(appRoot, 'dist');
+    mkdirSync(distDir, { recursive: true });
+    const link = { api: 'https://play.taptap.com/api/xd/', game: 'u-ww58tqg4uy', code: 'n263v7' };
+    writeFileSync(join(appRoot, '.taptap-play.json'), JSON.stringify(link));
+
+    // Freshly built dist has no project file yet.
+    hydrateProjectLink(appRoot, distDir);
+    assert.deepEqual(JSON.parse(readFileSync(join(distDir, '.taptap-play.json'), 'utf8')), link);
+
+    // Publish writes a new code/url into dist; it must land back in the app source.
+    const updated = { ...link, code: 'n263v7', url: 'https://play.taptap.com/p/n263v7-brain-rush' };
+    writeFileSync(join(distDir, '.taptap-play.json'), JSON.stringify(updated));
+    persistProjectLink(appRoot, distDir);
+    assert.deepEqual(JSON.parse(readFileSync(join(appRoot, '.taptap-play.json'), 'utf8')), updated);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});

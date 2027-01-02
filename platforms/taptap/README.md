@@ -26,3 +26,4 @@ node platforms/taptap/tap.mjs login
 - `runtime/` is zero-dependency, pure TypeScript (`feedBridge.ts`, `types.ts`, `index.ts`). Games vendor it via `tap.mjs sync <game-dir>` and verify hash parity with `tap.mjs sync <game-dir> --check`.
 - `verify` runs SHA-256 vendor integrity, runtime sync drift, dist hygiene, analytics/external-URL/sandbox-API checks, cover/locale checks, `data-feed-anchor` check, AND the official `taptap-play.mjs check --json`.
 - `publish` refuses to publish unless `--confirm` is explicitly passed after creator approval; `--dry-run` is the safe default.
+- The official CLI stores the game link in `<publish-dir>/.taptap-play.json`. Because `dist/` is disposable build output, `tap.mjs` mirrors the link from the app source folder (`<app>/.taptap-play.json`) into `dist/` before network commands and writes it back after `publish`/`status`. Commit `<app>/.taptap-play.json` so a clean rebuild updates the existing game instead of creating a duplicate.
