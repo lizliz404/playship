@@ -33,12 +33,13 @@ flowchart LR
 ## Commands
 
 ```bash
-# Type-check the isolated kit (gifenc is declared locally in adapters/gifenc.d.ts)
-npx tsc --noEmit --strict --target ES2022 --module ESNext --moduleResolution bundler \
-  --lib ES2022,DOM,DOM.Iterable core/*.ts adapters/*.ts
+# Run the isolated kit tests from the repo root (Node 22.6+, no install or build step)
+node --experimental-strip-types --test packages/share-kit/shareKit.test.ts
 ```
 
-Projects that use `adapters/gifExporter.ts` must install `gifenc@^1.0.3` (MIT, ~3.8 KB gz).
+The kit runs directly from TypeScript via Node's built-in type stripping; no compiler,
+bundler, or npm dependency is required. Projects that use `adapters/gifExporter.ts` must
+install `gifenc@^1.0.3` (MIT, ~3.8 KB gz).
 
 ## API
 
