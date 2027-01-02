@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://raw.githubusercontent.com/playship/playship/main/packages/cli/game.manifest.schema.json",
+  "$id": "https://raw.githubusercontent.com/lizliz404/playship/main/packages/cli/game.manifest.schema.json",
   "title": "playship Game Manifest",
   "description": "Declarative per-game manifest consumed by playship CLI and viteTargetPlugin.mjs.",
   "type": "object",
@@ -53,8 +53,7 @@
         "taptap": { "$ref": "#/$defs/sandboxTargetConfig" },
         "toy": { "$ref": "#/$defs/sandboxTargetConfig" },
         "wechat": { "$ref": "#/$defs/sandboxTargetConfig" },
-        "douyin": { "$ref": "#/$defs/sandboxTargetConfig" },
-        "crazygames": { "$ref": "#/$defs/sandboxTargetConfig" }
+        "douyin": { "$ref": "#/$defs/sandboxTargetConfig" }
       }
     },
     "hub": {

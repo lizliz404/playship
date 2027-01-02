@@ -11,7 +11,7 @@ Static builds, 0 console errors, audio RMS numbers, and desktop screenshots do *
 node critic/record-playthrough.mjs \
   --url https://example.com/play/my-game/ \
   --preset mobile \
-  --scenario critic/scenarios/lunar-logic.mjs \
+  --scenario critic/scenarios/example-card-game.mjs \
   --out ./tmp/critic/mobile-playthrough.mp4
 
 # Record local dist directory in desktop preset (1366x820)

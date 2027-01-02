@@ -20,7 +20,7 @@
 }
 
 /* Soft fogged radial shadow behind the sticker animation: darkest at the
- * centre, feathering to transparent at the rim (Muddy Pig Wash `.disc`). */
+ * centre, feathering to transparent at the rim. */
 .gesture-hint::before {
   content: '';
   position: absolute;

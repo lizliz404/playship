@@ -246,7 +246,7 @@ function countWords(text: string): number {
 }
 
 /**
- * Validates and builds a kinetic intro hero spec aligned with Liz's Intro bar:
+ * Validates and builds a kinetic intro hero spec aligned with Playship's Intro bar:
  * eye-catching focal hierarchy, live-canvas-behind-glass, zero wall-of-text.
  */
 export function buildIntroHeroSpec(options: IntroHeroOptions): IntroHeroSpec {

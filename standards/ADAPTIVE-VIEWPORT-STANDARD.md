@@ -1,6 +1,6 @@
 # Adaptive Viewport & Device-Sensing Standard
 
-Status: permanent studio standard, established 2026-12-10. Companion to `INPUT-AND-UX-STANDARD.md`; executable wheel: `viewport-kit/`.
+Status: portable Playship standard. Companion to [`INPUT-AND-UX-STANDARD.md`](./INPUT-AND-UX-STANDARD.md); executable package: [`packages/viewport-kit/`](../packages/viewport-kit/).
 
 This standard applies to every game built with **playship**: 2D canvas, 3D Three.js shells, web, embedded windows, and mini-game sandboxes. It owns how games sense the real viewport and keep the stage, HUD, and hit targets correctly framed on every device.
 
@@ -38,7 +38,7 @@ Measure all applicable inputs:
 
 ### WeChat Mini-Game
 
-Use the central `wechat-kit/runtime/safeArea.ts` contract:
+Use the central `platforms/wechat/runtime/safeArea.ts` contract:
 
 1. `wx.getWindowInfo()` for window size, DPR, safe area, status bar.
 2. `wx.getDeviceInfo()` and `wx.getAppBaseInfo()` for platform/language/SDK context.
@@ -72,16 +72,16 @@ The percentages are composition targets for the **limiting/dominant fitted dimen
 6. **WeChat capsule clearance is mandatory.** Measured capsule bounds plus at least 8 px are forbidden for game controls. Centered global framing uses the capsule-safe top; local chrome may sit beside the capsule only when rectangle intersection tests prove no overlap plus clearance.
 7. **Resize atomicity.** Canvas pixel size, camera projection, logical sim dimensions, HUD coordinates, and hit-test coordinates must never mix old and new viewport generations.
 
-## 5. Required reusable wheel: `viewport-kit/`
+## 5. Required reusable package: `packages/viewport-kit/`
 
-Use `viewport-kit/adaptiveViewport.ts` as the pure solver. It is dependency-free, DOM-free, ES2019-safe, and directly testable in Node.
+Use `packages/viewport-kit/adaptiveViewport.ts` (`playship/viewport-kit`) as the pure solver. It is dependency-free, DOM-free, ES2019-safe, and directly testable in Node.
 
 ```ts
 import {
   classifyViewport,
   computeAdaptiveFrame,
   hitTargetFloorPx,
-} from './adaptiveViewport.ts';
+} from 'playship/viewport-kit';
 
 const frame = computeAdaptiveFrame(metrics, {
   x: worldMinX,
@@ -106,7 +106,7 @@ Output contract:
 
 `subjectBounds` must mean the gameplay-critical subject: puzzle board, handheld console body, arena, or paper stage. Do not include infinite background, decorative particles, or huge empty collar in the bounds; that is how postage stamps happen. Use `paddingX/Y` for HUD-reserved space and `maxScale` for game-specific unit scale caps on large monitors.
 
-For 2D canvas, apply DPR transform first and use the affine mapping directly in CSS px. For Three.js orthographic or perspective shells, use `scale` as the magnification constraint and project the resulting subject center/offset into the camera's view-offset or rig target, following the proven `pocket-shell` pattern.
+For 2D canvas, apply DPR transform first and use the affine mapping directly in CSS px. For Three.js orthographic or perspective shells, use `scale` as the magnification constraint and project the resulting subject center/offset into the camera's view-offset or rig target.
 
 ## 6. Mandatory multi-viewport QA matrix
 
@@ -137,18 +137,18 @@ Additional required fixtures when relevant:
 
 Screenshots are evidence, not proof. Geometry assertions must be mechanical.
 
-## 7. Evidence distilled from shipped studio code
+## 7. Proven patterns vs. banned anti-patterns
 
-Positive patterns preserved:
+Positive patterns to preserve:
 
-- BrainRush propagates a fresh `ShellViewport` into the shell on resize and keeps canvas backing pixels synchronized with DPR.
-- BrainRush uses `capsuleBottom` for centered mobile content, clamps WeChat right-side controls against `capsuleLeft`, and anchors bottom chrome with `safeBottom`.
-- BrainRush treats touch as a runtime input mode rather than a permanent device assumption.
-- `pocket-shell` measures real `env(safe-area-inset-*)`, uses continuous padding rather than one breakpoint, grows vertical breathing room smoothly on taller screens, fits by the minimum of width/height scale, clamps center positions to prevent edge clipping, and smoothly interpolates frame transitions.
+- Propagate a fresh viewport snapshot into the game shell on every resize and keep canvas backing pixels synchronized with DPR.
+- Use measured `capsuleBottom` for centered mobile content, clamp WeChat right-side controls against `capsuleLeft`, and anchor bottom chrome with `safeBottom`.
+- Treat touch as a runtime input mode rather than a permanent device assumption.
+- Measure real `env(safe-area-inset-*)`, use continuous padding rather than a single breakpoint, grow vertical breathing room smoothly on taller screens, fit by the minimum of width/height scale, clamp center positions to prevent edge clipping, and smoothly interpolate frame transitions.
 
 Anti-patterns now banned:
 
-- BrainRush web's hardcoded `safeTop: 8`, `safeBottom: 8`, `capsuleBottom: 42`, and fake web capsule geometry.
+- Hardcoded web `safeTop: 8`, `safeBottom: 8`, `capsuleBottom: 42`, or fake web capsule geometry.
 - Binary `width >= 760 && width > height` layout truth as a substitute for continuous viewport sensing.
 - Fixed 30–34 px controls with no enlarged hit proxy on coarse input.
 - Layout logic that updates canvas pixels but forgets camera, simulation dimensions, HUD, or hit registry.

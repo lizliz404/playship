@@ -7,8 +7,8 @@
  * drawing are implemented here from the specification; no JsBarcode code is
  * copied. See `THIRD-PARTY-LICENSES.txt` for the reference note.
  *
- * Code 128-B covers printable ASCII 32–126, which is exactly what our ASCII
- * receipt payload uses (`SIZZLE-MINIPAN-SP-92`).
+ * Code 128-B covers printable ASCII 32–126, which fits compact receipt
+ * payloads (e.g. `PLAYSHIP-RUN-01`).
  */
 
 export const CODE128B_START = 104;

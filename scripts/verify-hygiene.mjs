@@ -11,8 +11,10 @@ const ROOT = resolve(fileURLToPath(import.meta.url), '..', '..');
 const SKIP_DIRS = new Set(['.git', 'node_modules']);
 const TEXT_EXTS = new Set(['.md', '.mjs', '.js', '.ts', '.tsx', '.json', '.css', '.html', '.py', '.txt', '.yml', '.yaml', '']);
 const FORBIDDEN_PATHS = [
-  /\/home\/liz\b/,
+  /\/home\/liz\b/i,
+  /\/Users\/[A-Za-z0-9._-]+\//,
   /\/workspace\//,
+  /\b_system\//,
 ];
 const FORBIDDEN_DOMAINS = [
   /\blizliz\.xyz\b/i,
@@ -24,6 +26,8 @@ const FORBIDDEN_SECRETS = [
   /\bgithub_pat_[A-Za-z0-9_]{20,}\b/,
   /\bsk-[A-Za-z0-9]{20,}\b/,
   /\bAKIA[0-9A-Z]{16}\b/,
+  /\bwx[0-9a-f]{16}\b/,
+  /\btt[0-9a-f]{16}\b/,
   /-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----/,
 ];
 const FORBIDDEN_FILES = [

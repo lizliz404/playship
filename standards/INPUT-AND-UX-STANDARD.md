@@ -1,8 +1,8 @@
-# BrainRush Input & UX Standard
+# Cross-Device Input & UX Standard
 
-Status: permanent studio standard, established 2026-12-08. Evidence: `evidence/2026-12-08-cross-device-input-ux-dd.md`.
+Status: portable Playship standard.
 
-This standard applies to Afterbell, Rewire City, Firsthand, and future BrainRush web/mini-games. It is not a visual skin guide; it is the contract for how players control the game, understand the next action, and feel immediate response on every supported device.
+This standard applies to every HTML5 / Three.js / Canvas web and mini-game built with **playship**. It is not a visual skin guide; it is the contract for how players control the game, understand the next action, and feel immediate response on every supported device.
 
 ## 1. Non-negotiable principles
 
@@ -83,17 +83,17 @@ Implementation notes:
 - Keyboard movement must invalidate stale pointer aim after a short handoff window unless the player is actively using hybrid control.
 - HUD may show composite hints in hybrid mode, but the primary verb must remain readable: e.g. `Click / J / Z — interact`, not cryptic symbols.
 
-## 4. Four-device × three-game matrix
+## 4. Four-device × genre matrix
 
 Legend: **Primary** means the action the game teaches first. Pointer click actions are world-intent actions. Keyboard alternatives must invoke the same sim intents.
 
-| Device | Afterbell | Rewire City | Firsthand |
+| Device | Top-Down Exploration / Puzzle | Action-Puzzle / Tactical | Direct-Manipulation Diorama |
 |---|---|---|---|
-| **Keyboard-only WASD** | Move WASD. `J`/Space primary contextual interact/push/pull/rotate. `K` pulse/tap. `L` flashlight. `U` secondary utility if needed. Menus fully keyboard navigable. | Move WASD. Space/Shift roll. `J` Pulse. `K` Nudge. `L` Rewind. Object/crate focus cycling may use Tab; Enter activates focused object. | Focus/cycle interactive objects with WASD directional navigation or Tab. `J`/Space activates focused object: crank step, wheat use, banknote offer depending context. `K` contextual secondary. `L` inspect/focus hint. |
-| **Keyboard-only arrows** | Move arrows. `Z`/Space primary. `X` pulse/tap. `C` flashlight. Prevent Arrow scroll. | Move arrows. Space/Shift roll. `Z` Pulse. `X` Nudge. `C` Rewind. Prevent Arrow scroll. | Directional focus navigation with arrows. `Z`/Space activate focused object, `X` contextual secondary, `C` inspect/focus hint. |
-| **Laptop trackpad** | Single click floor = move there; single click object = path/step toward it and interact when in range; click HUD/object uses same contextual primary. No required right click or circular precision motion. | Single click floor = move there using existing navigation/flow logic; click crate/object = approach/engage push or pulse contextually. No MMB; RMB only optional shortcut. | Single click crank performs one crank step; click-and-drag circular motion remains expressive but optional. Single click wheat/banknote picks/uses/offers according to context, or stages a clear two-step target prompt. |
-| **Desktop mouse + keyboard hybrid** | Keyboard moves; deliberate mouse movement/click aims or clicks world intent. Stale cursor must not override movement facing. Cursor semantic: default/move/interact/blocked. No pointer-lock trap. | Keyboard moves; pointer aim is allowed only after deliberate pointer activity. Click floor/crate as above. Remove puzzle-mode crosshair ownership; use contextual cursor/object highlight instead. | Direct manipulation is primary. Hover/proximity clearly changes object material/outline/label/cursor. Keyboard movement/keys can take over focus without being trapped by stale hover. |
-| **Mobile touch portrait/landscape** | Floating movement stick in lower thumb zone, direct response, output reaches 1.0. Tap object/world for contextual act where readable; right-side buttons ≥48 px for pulse/lamp. Portrait one-hand: keep primary inside bottom 65% and away from unsafe edges. | Landscape two-hand floating sticks may remain where genre requires, but puzzle interactions need tap-world alternatives. Buttons ≥48 px and away from safe areas. | Tap object = focused action; drag remains optional enhanced control. Large world hit proxies and tactile feedback. Landscape play gate preserved. |
+| **Keyboard-only WASD** | Move WASD. `J`/Space primary contextual interact/push/pull/rotate. `K` secondary pulse/tap. `L` utility/lamp. `U` alternate utility if needed. Menus fully keyboard navigable. | Move WASD. Space/Shift dash/roll. `J` primary ability. `K` secondary nudge. `L` rewind/utility. Object focus cycling via Tab; Enter activates focused object. | Focus/cycle interactive objects with WASD directional navigation or Tab. `J`/Space activates focused object. `K` contextual secondary. `L` inspect/focus hint. |
+| **Keyboard-only arrows** | Move arrows. `Z`/Space primary. `X` secondary. `C` utility. Prevent Arrow scroll. | Move arrows. Space/Shift dash/roll. `Z` primary. `X` secondary. `C` utility. Prevent Arrow scroll. | Directional focus navigation with arrows. `Z`/Space activate focused object, `X` contextual secondary, `C` inspect/focus hint. |
+| **Laptop trackpad** | Single click floor = move there; single click object = path/step toward it and interact when in range; click HUD/object uses same contextual primary. No required right click or circular precision motion. | Single click floor = move there using existing navigation/flow logic; click object = approach/engage contextually. No MMB; RMB only optional shortcut. | Single click performs one discrete step; click-and-drag remains expressive but optional. Single click picks/uses/offers according to context, or stages a clear two-step target prompt. |
+| **Desktop mouse + keyboard hybrid** | Keyboard moves; deliberate mouse movement/click aims or clicks world intent. Stale cursor must not override movement facing. Cursor semantic: default/move/interact/blocked. No pointer-lock trap. | Keyboard moves; pointer aim is allowed only after deliberate pointer activity. Click floor/object as above. Use contextual cursor/object highlight instead of a shooter crosshair. | Direct manipulation is primary. Hover/proximity clearly changes object material/outline/label/cursor. Keyboard movement/keys can take over focus without being trapped by stale hover. |
+| **Mobile touch portrait/landscape** | Floating movement stick in lower thumb zone, direct response, output reaches 1.0. Tap object/world for contextual act where readable; right-side buttons ≥48 px. Portrait one-hand: keep primary inside bottom 65% and away from unsafe edges. | Landscape two-hand floating sticks where genre requires, plus tap-world alternatives for puzzle interactions. Buttons ≥48 px and away from safe areas. | Tap object = focused action; drag remains optional enhanced control. Large world hit proxies and tactile feedback. |
 
 ## 5. Kinesthetic tuning targets
 
@@ -102,10 +102,10 @@ These are studio targets, not unalterable universal constants. Deviations need a
 | Dimension | Target |
 |---|---|
 | Input-to-first-visible-response | ≤1 rendered frame at target refresh (16.7 ms at 60 Hz) for movement start/stop, primary action feedback, and touch-stick motion. |
-| Input buffering | 100–120 ms for discrete actions that are expected to become valid imminently. Reuse existing Afterbell 100 ms buffer; do not fork it. |
+| Input buffering | 100–120 ms for discrete actions that are expected to become valid imminently. |
 | Movement acceleration | ≥90% of target velocity within 80–120 ms for top-down puzzle movement; stop within 40–80 ms unless genre intentionally uses inertia. |
 | Touch stick curve | No cross-frame EMA in command path. Normalize deadzone out, reach magnitude 1.0 at 85–100% of rim. A tiny one-frame visual smoothing may affect only the knob, never the movement intent. |
-| Top-down walk speed | Roughly 0.22–0.30 room-widths/sec. For Afterbell's current room scale this means evaluating ~3.1–3.5 tiles/sec rather than preserving 2.55 by default. Validate by playtest, not numerology. |
+| Top-down walk speed | Roughly 0.22–0.30 room-widths/sec. Validate by playtest, not numerology. |
 | Camera ownership | Exactly one smoothing owner. Either sim/controller emits final camera or renderer smooths it—not both. Camera must settle fast enough that normal movement does not feel rubber-banded. |
 | Camera lookahead | Small and directionally meaningful; never strong enough to make the avatar feel late. Deadzone and exponential chase must not silently stack. |
 | Corner/wall forgiveness | Corner assist remains active during ordinary wall/prop brushes. Pushable objects may create intentional resistance only after explicit alignment/commitment, not merely because the player grazed them. |
@@ -143,63 +143,11 @@ These are studio targets, not unalterable universal constants. Deviations need a
 | Device-blind hardcoded HUD | Snapshot/contract test simulates WASD key, Arrow key, pointer, touch, gamepad and expects distinct correct labels. |
 | Frame-pacing regression from lighting/render passes | Budget script records pass counts/render config; values above budget fail unless a measured exception note is checked in. Bundle/size gates remain repo-specific. |
 
-## 8. Stage 2 rollout plan
-
-General doctrine: isolated worktrees, one PR per game, no direct edits to main checkouts, no dependency unless it pays for itself. Run each repo's existing `verify:all` plus the new input/UX gates. Do not touch Rewire 3D character models or Firsthand 3D art assets.
-
-### Phase 1 — Afterbell (preserve portrait-first + WeChat bundle `<400 KB`)
-
-Files to touch:
-
-1. `apps/web/src/input.ts` — add dual keyboard families, complete `preventDefault()`, semantic action map, pointer/click-to-move intent capture, device-mode events.
-2. `apps/web/src/game.ts` — keyboard/pointer aim handoff, click-to-move/click-to-interact resolution, reuse existing 100 ms buffer.
-3. `packages/client-core/src/inputCurve.ts` — remove command-path EMA, normalize deadzone, ensure rim magnitude 1.0.
-4. `packages/contracts/src/tuning.ts` — tune walk speed, bump alignment/hold/cooldown constants.
-5. `packages/sim/src/sim.ts` and `packages/sim/src/world.ts` — keep corner assist active during incidental prop brushes; make push commitment explicit rather than movement-stalling.
-6. `packages/client-core/src/controllerCore.ts` and `apps/web/src/renderer/littlejsAdapter.ts` — choose one camera-smoothing owner; remove stacked deadzone+exponential behavior.
-7. `apps/web/src/renderer/ljsLighting.ts` — reduce/test shadow pass count and add frame-budget note.
-8. `apps/web/src/ui.ts` and `apps/web/src/styles.css` — adaptive keycaps, real Space label, font coverage, 48 px minimum touch controls, cursor semantics.
-9. `apps/wechat-minigame/src/input.ts` and `apps/wechat-minigame/src/hud.ts` — mirror touch curve/directness, hit sizes, capsule-safe layout without adding bundle weight.
-10. `scripts/` + test files — add `verify-input-ux` contract/static/unit gates and wire into existing verify pipeline.
-
-Acceptance: keyboard-only arrows and WASD both playable; click-to-move works on fine pointer; touch rim reaches full speed; corner brushing no longer stalls; camera has one smoothing owner; HUD labels switch correctly; WeChat dist remains `<400 KB` per architecture gate.
-
-### Phase 2 — Rewire City (preserve landscape-only frame-1 rotation)
-
-Files to touch:
-
-1. `src/input/input.ts` — replace coarse device enum with event-driven modes; dual keyboard families; full Arrow prevention; remove MMB requirement; expose click-world intents.
-2. `src/game/rewire.ts` — improve `aimTopDown()` handoff so deliberate pointer activity wins only temporarily; add click-to-move/click-crate semantic resolution.
-3. `src/game/player.ts` — tune acceleration toward 80–120 ms response; integrate click-move target cancellation on keyboard input.
-4. `src/game/topdown.ts` — make camera the single smoothing owner; evaluate lookahead magnitude.
-5. `src/ui/hud.ts` — adaptive labels for keyboard-wasd/keyboard-arrows/pointer/touch/gamepad; remove hardcoded Q/E/F presentation.
-6. `src/ui/style.css` — remove puzzle-mode crosshair/hidden cursor relics; enforce control sizes and cursor semantics.
-7. `src/ui/stage.ts` — preserve landscape rotation/inverse coordinate mapping exactly; only adapt input coordinate transforms if needed.
-8. `src/main.ts` — remove/replace reticle ownership wiring as appropriate.
-9. `scripts/` + tests — add shared input/UX gates, click-intent sim tests, HUD mode snapshot tests.
-
-Acceptance: no MMB needed; keyboard-only completion path exists; click floor/crate interactions work; stale mouse cursor cannot fight keyboard facing; puzzle mode no longer presents a shooter crosshair; landscape rotation unchanged.
-
-### Phase 3 — Firsthand (preserve clean world-first/direct-manipulation UI)
-
-Files to touch:
-
-1. `src/platform/input.ts` — add keyboard/focus input abstraction and device-mode detection without DOM-heavy game UI.
-2. `src/chapters/ch02-bread-at-noon/interactions.ts` — add click/tap fallback for crank/wheat/banknote; use `moved` to distinguish tap from drag; emit identical sim intents/provenance.
-3. `src/chapters/ch02-bread-at-noon/scene.ts` — strengthen diegetic affordances: readable object pulse/material/outline/proximity cues and first-goal physical staging. Do not solve with a generic tutorial panel.
-4. `src/engine3d/picking.ts` — enlarge/validate hit proxies and expose focus/hover metadata needed for keyboard navigation.
-5. `src/engine3d/labels.ts` — if needed, support concise diegetic labels/verbs attached to world objects.
-6. `src/sim/ch02Bread.ts` — only add semantic intent aliases if absolutely needed; preferred path is reusing existing `crank/loadWheat/offerNote` intents unchanged.
-7. `src/main.ts` and shell glue — wire device-adaptive hints/focus state while preserving presentation-HTML bans.
-8. `scripts/` + tests — add no-keyboard regression tests, WCAG drag-fallback contract tests, affordance snapshot checks.
-
-Acceptance: first frame communicates the next physical action; crank can be advanced by click/tap/keyboard as well as circular drag; wheat/banknote interactions have non-path alternatives; keyboard-only completion is possible; world-first visual paradigm remains intact.
-
-## 9. Implementation order inside every repo
+## 8. Adoption checklist for every game repo
 
 1. Add failing contract/unit tests for the input map, HUD mode, banned patterns, and click/keyboard fallback.
 2. Implement semantic input actions at the adapter boundary; do not scatter raw key strings through game logic.
-3. Tune movement/camera/touch feel.
-4. Upgrade HUD and affordances.
-5. Add CI gates and run the repo's full existing verify pipeline.
-6. Capture before/after evidence in the PR: exact commands, screenshots or short clips for HUD/device modes, and bundle/perf results where applicable.
+3. Tune movement, camera (single smoothing owner), and touch stick feel (normalized rim magnitude `1.0`, zero command-path EMA).
+4. Upgrade HUD labels and diegetic affordances so they react live to the active device mode.
+5. Add CI gates and run the repo's full verification pipeline (`verify:all`).
+6. Capture before/after evidence (commands, screenshots or Cold-Start Critic clips for mobile + desktop, and bundle/perf numbers).

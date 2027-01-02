@@ -1,6 +1,6 @@
-# Studio Share Kit
+# Share Kit (`packages/share-kit`)
 
-Zero-backend, low-intrusion share primitives extracted from Sizzle's Wave A share system.
+Zero-backend, low-intrusion share primitives for web and mini-games.
 It covers the hard parts of browser sharing: pre-baked zero-async clicks, platform field
 quirks, WeChat H5 long-press previews, a 3-second micro-GIF ring buffer, a clean-room
 Code 128-B barcode, Atkinson 1-bit dithering, and zero-asset tactile foley.
@@ -20,7 +20,7 @@ flowchart LR
   T -->|iOS| IOS["share({ files }) only"]
   T -->|Android| AND["share({ files, title, text, url })"]
   T -->|Desktop PNG| CLIP["ClipboardItem → download fallback"]
-  T -->|Desktop GIF| DL["download sizzle-clip.gif"]
+  T -->|Desktop GIF| DL["download gameplay-clip.gif"]
   T -->|WeChat H5| WX["data: URL long-press preview"]
   T -->|WeChat MiniGame| MG["wx.showShareImageMenu"]
   R[core/ringCanvasBuffer.ts<br/>320×320 @ 10fps] --> G[adapters/gifExporter.ts]
@@ -61,7 +61,7 @@ transient user activation alive):
 | iOS / WebKit mobile | `navigator.share({ files: [file] })` **only** — never `text`/`url` alongside files (WhatsApp iOS drops the image). |
 | Android Chrome/Edge | `navigator.share({ files, title, text, url })`, empty strings omitted. |
 | Desktop PNG | `navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })])`, then `<a download>` fallback. |
-| Desktop GIF | `<a download="sizzle-clip.gif">` (browsers reject `image/gif` in `ClipboardItem`). |
+| Desktop GIF | `<a download="gameplay-clip.gif">` (browsers reject `image/gif` in `ClipboardItem`). |
 | WeChat H5 (`MicroMessenger`) | Returns `wechat-preview` with a JPEG/GIF **data URL**; never `blob:` or `<a download>`. |
 | WeChat MiniGame | `Canvas.toTempFilePath` → `wx.showShareImageMenu`, falling back to `wx.shareAppMessage`. |
 | Native cancel | `AbortError` (or `code === 20`) resolves `{ kind: 'cancelled' }` silently. |

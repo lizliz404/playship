@@ -87,7 +87,7 @@ const HELP = `Usage: node upload-wechat.mjs <game-dir|dist-dir> (--preview|--upl
 
 export async function main(argv = process.argv.slice(2)) {
   const { flags, positional } = parseArgs(argv);
-  if (flags.help || !positional[0]) { console.log(HELP); return positional[0] ? 0 : 1; }
+  if (flags.help || !positional[0]) { console.log(HELP); return flags.help ? 0 : 1; }
   const dryRun = Boolean(flags['dry-run']);
   const preview = Boolean(flags.preview);
   const upload = Boolean(flags.upload);

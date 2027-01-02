@@ -1,6 +1,6 @@
-# Shell Kit (`_system/shell-kit`)
+# Shell Kit (`packages/shell-kit`)
 
-Reusable **100X Intro & Shell Kit** built around Liz's Intro bar:
+Reusable **Intro & Shell Kit** built around Playship's 5-Dimension Intro Bar:
 **impressive, captivating, eye-catching, interesting, tempting**.
 
 Zero dependencies. Pure CSS (`shell.css`) + pure TypeScript models and SSR-safe DOM controllers.
@@ -16,17 +16,17 @@ Zero dependencies. Pure CSS (`shell.css`) + pure TypeScript models and SSR-safe 
 ## Usage
 
 ```ts
-import '../../_system/shell-kit/shell.css';
+import 'playship/shell-kit/shell.css';
 import {
   createSettingsModel,
   mountBootCurtain,
   mountIntroHero,
   mountSettingsSheet,
-} from '../../_system/shell-kit/index.ts';
+} from 'playship/shell-kit';
 
 const curtain = mountBootCurtain({
-  title: 'HIGHWAY PIG',
-  tagline: '140 KG → 52 KG',
+  title: 'STAR DRIFT',
+  tagline: 'ORBIT · DODGE · SURVIVE',
   theme: { bg: '#0b1018', accent: '#ff6b2b', accent2: '#ffd166' },
 });
 curtain.setProgress(0.65);
@@ -34,10 +34,10 @@ curtain.setProgress(0.65);
 await curtain.reveal();
 
 const hero = mountIntroHero({
-  title: 'HIGHWAY PIG',
-  eyebrow: '140 KG → 52 KG',
-  hook: 'Dodge real traffic. Shed every kilo.',
-  ctaLabel: 'RUN',
+  title: 'STAR DRIFT',
+  eyebrow: 'ARCADE RUNNER',
+  hook: 'Weave through solar debris. Beat your best run.',
+  ctaLabel: 'PLAY',
   microHint: 'TAP OR SPACE',
   onStart: () => {
     hero.setVisible(false);

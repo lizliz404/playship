@@ -1,6 +1,6 @@
 # Studio TapTap Play Kit
 
-Single source of truth for the studio's **TapTap Play** (`play.taptap.com`) runtime bridge, pinned official CLI, and mechanical verification gates. Symmetry with `_system/wechat-kit/`.
+Single source of truth for **TapTap Play** (`play.taptap.com`) runtime bridge, pinned official CLI, and mechanical verification gates. Symmetry with `platforms/wechat/`.
 
 ## Commands
 

@@ -6,6 +6,7 @@ import test from 'node:test';
 import {
   DEFAULT_DOUYIN_SDK_SRC,
   DEFAULT_TOY_SDK_URL,
+  VALID_TARGETS,
   stripJunkFiles,
   transformTargetHtml,
   viteTargetPlugin,
@@ -127,6 +128,8 @@ test('parseCliArgs supports --dir, --root alias, defaults to cwd, and rejects in
 
   assert.throws(() => parseCliArgs(['bogus']), /Unknown command/);
   assert.throws(() => parseCliArgs(['verify', 'foo', '--target', 'ios']), /Unknown target/);
+  assert.throws(() => parseCliArgs(['verify', 'foo', '--target', 'crazygames']), /Unknown target/);
+  assert.deepEqual([...VALID_TARGETS], ['web', 'taptap', 'toy', 'wechat', 'douyin']);
 });
 
 test('discoverGames, formatStatusTable, and planCommand work symmetrically across all 4 platforms', () => {
@@ -208,4 +211,5 @@ test('game.manifest.schema.json is valid JSON Schema draft 2020-12', () => {
   assert.ok(schema.properties.targets.properties.toy);
   assert.ok(schema.properties.targets.properties.wechat);
   assert.ok(schema.properties.targets.properties.douyin);
+  assert.equal(schema.properties.targets.properties.crazygames, undefined);
 });

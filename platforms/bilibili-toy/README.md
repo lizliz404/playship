@@ -1,6 +1,6 @@
 # Studio Bilibili Toy Kit
 
-Single source of truth for the studio's **Bilibili Toy** (`www.bilibili.com/toy`) SDK bridge, pinned `toy_doctor.py` validator, ZIP packer, and two-stage preview-then-confirm release gates. Symmetry with `_system/wechat-kit/`.
+Single source of truth for **Bilibili Toy** (`www.bilibili.com/toy`) SDK bridge, pinned `toy_doctor.py` validator, ZIP packer, and two-stage preview-then-confirm release gates. Symmetry with `platforms/wechat/`.
 
 ## Commands
 

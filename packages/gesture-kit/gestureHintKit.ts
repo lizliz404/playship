@@ -1,7 +1,7 @@
 /**
- * Studio Gesture Hint Kit
+ * Playship Gesture Hint Kit
  *
- * Wordless, hand-drawn diegetic control hints modeled on Muddy Pig Wash
+ * Wordless, hand-drawn diegetic control hints
  * (bold `#2E231D` ink outline, crisp sticker halo, coral/gold accents, zero words).
  *
  * Unlike a static "one-size-fits-all" tutorial SVG, the scene is resolved live

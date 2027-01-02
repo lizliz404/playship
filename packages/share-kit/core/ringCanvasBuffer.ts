@@ -3,7 +3,7 @@ import type { Canvas2DLike, RgbaFrame } from './types';
 /**
  * Fixed-size circular buffer of downscaled live canvas frames.
  *
- * Sizzle feeds this immediately after `renderer.syncAndRender()` inside the same
+ * Feed this immediately after rendering inside the same
  * requestAnimationFrame callback, while the WebGL drawing buffer is still valid.
  * No `preserveDrawingBuffer: true` is required: drawImage() into a 2D canvas
  * copies the pixels synchronously before the browser composites/clears them.

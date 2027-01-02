@@ -12,10 +12,11 @@ Thank you for helping make multi-platform HTML5 / Three.js / Canvas game shippin
 ## Local Workflow
 
 ```bash
-# Run the full test suite (CLI, packages, and all 4 platform kits)
-npm test
+# One-command full verification (all tests + zero-leak hygiene gate)
+npm run verify
 
-# Verify zero-leak hygiene (paths, secrets, forbidden artifacts)
+# Or run tests / hygiene individually
+npm test
 npm run verify:hygiene
 
 # Inspect any local games workspace
@@ -24,7 +25,6 @@ node bin/playship.mjs status --dir ../my-games
 
 ## Pull Request Checklist
 
-- [ ] `npm test` passes with zero failures.
-- [ ] `npm run verify:hygiene` reports zero violations.
+- [ ] `npm run verify` passes with zero failures or leaks.
 - [ ] No hardcoded workspace paths or external credentials introduced.
 - [ ] New platform rules include both a failing and passing fixture test.

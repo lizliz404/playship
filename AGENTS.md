@@ -6,8 +6,7 @@ This repository is engineered to be operated by AI coding agents (**Claude Code,
 
 ```bash
 # Always verify after edits to playship itself
-npm test
-npm run verify:hygiene
+npm run verify
 
 # Inspect any game workspace (defaults to process.cwd() if --dir is omitted)
 node bin/playship.mjs status --dir <workspace>

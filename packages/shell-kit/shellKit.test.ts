@@ -23,7 +23,7 @@ function createMemStorage() {
 test('bootCurtain model is monotonic, enforces minDisplayMs, and transitions cleanly', () => {
   let t = 1000;
   const model = createBootCurtainModel({
-    title: 'HIGHWAY PIG',
+    title: 'STAR DRIFT',
     minDisplayMs: 200,
     now: () => t,
   });
@@ -53,10 +53,10 @@ test('bootCurtain model is monotonic, enforces minDisplayMs, and transitions cle
 
 test('buildIntroHeroSpec enforces crisp zero-wall-of-text intro bar', () => {
   const clean = buildIntroHeroSpec({
-    title: 'HIGHWAY PIG',
-    eyebrow: '140 KG -> 52 KG',
-    hook: 'Dodge oncoming traffic. Shed every kilo.',
-    ctaLabel: 'RUN',
+    title: 'STAR DRIFT',
+    eyebrow: 'ARCADE RUNNER',
+    hook: 'Weave through solar debris. Beat your best run.',
+    ctaLabel: 'PLAY',
     microHint: 'TAP TO JUMP',
   });
   assert.deepEqual(clean.warnings, []);
@@ -113,13 +113,13 @@ test('createSettingsModel persists toggles, notifies subscribers, and sanitizes 
 });
 
 test('DOM mount helpers are SSR-safe no-ops in Node and shell.css includes key primitives', async () => {
-  const curtain = mountBootCurtain({ title: 'SIZZLE' });
+  const curtain = mountBootCurtain({ title: 'ARCADE DASH' });
   curtain.setProgress(0.5);
   await curtain.reveal();
   assert.equal(curtain.getState().phase, 'dismissed');
   curtain.destroy();
 
-  const hero = mountIntroHero({ title: 'SIZZLE', ctaLabel: 'PLAY' });
+  const hero = mountIntroHero({ title: 'ARCADE DASH', ctaLabel: 'PLAY' });
   hero.setVisible(false);
   hero.destroy();
 

@@ -14,7 +14,7 @@ function runtimeFiles() {
 export function expectedManifest() {
   const files = {};
   for (const file of runtimeFiles()) files[`runtime/${basename(file)}`] = sha256File(file);
-  return { schemaVersion: 1, source: '_system/wechat-kit/runtime', files };
+  return { schemaVersion: 1, source: 'playship/platforms/wechat/runtime', files };
 }
 
 function stableManifestText() {
@@ -63,11 +63,11 @@ export function syncTarget(targetDir) {
   return checkTarget(target);
 }
 
-const HELP = `Usage: node sync-runtime.mjs <target-game-dir> [--check]\n\nVendors _system/wechat-kit/runtime into <target-game-dir>/wechat-kit/runtime\nand writes a deterministic SHA-256 wechat-kit.manifest.json. --check is read-only.\n`;
+const HELP = `Usage: node sync-runtime.mjs <target-game-dir> [--check]\n\nVendors platforms/wechat/runtime into <target-game-dir>/wechat-kit/runtime\nand writes a deterministic SHA-256 wechat-kit.manifest.json. --check is read-only.\n`;
 
 export function main(argv = process.argv.slice(2)) {
   const { flags, positional } = parseArgs(argv);
-  if (flags.help || !positional[0]) { console.log(HELP); return positional[0] ? 0 : 1; }
+  if (flags.help || !positional[0]) { console.log(HELP); return flags.help ? 0 : 1; }
   if (flags.check) {
     const result = checkTarget(positional[0]);
     if (result.ok) console.log(`wechat-kit runtime sync ok: ${result.target} (${result.fileCount} files)`);

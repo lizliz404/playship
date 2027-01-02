@@ -7,11 +7,10 @@
 import { existsSync, rmSync } from 'node:fs';
 import { join } from 'node:path';
 
-export const VALID_TARGETS = /** @type {const} */ (['web', 'taptap', 'toy', 'wechat', 'douyin', 'crazygames']);
+export const VALID_TARGETS = /** @type {const} */ (['web', 'taptap', 'toy', 'wechat', 'douyin']);
 
 export const DEFAULT_TOY_SDK_URL = 'https://s1.hdslb.com/bfs/seed/toy/app/sdk/toy-sdk.js';
 export const DEFAULT_DOUYIN_SDK_SRC = './douyin-interact-bridge-sdk.js';
-export const DEFAULT_CRAZYGAMES_SDK_URL = 'https://sdk.crazygames.com/crazygames-sdk-v3.js';
 export const DEFAULT_FEED_ANCHOR_HTML =
   '<div id="feed-anchor" data-feed-anchor aria-hidden="true" style="position:fixed;inset:0;pointer-events:none;z-index:1"></div>';
 
@@ -230,11 +229,6 @@ export function transformTargetHtml(html, options = {}) {
     }
   } else if (target === 'douyin') {
     const sdkUrl = options.sdkUrl === undefined ? DEFAULT_DOUYIN_SDK_SRC : options.sdkUrl;
-    if (sdkUrl && !out.includes(sdkUrl)) {
-      headSnippets.unshift(`<script src="${sdkUrl}"></script>`);
-    }
-  } else if (target === 'crazygames') {
-    const sdkUrl = options.sdkUrl === undefined ? DEFAULT_CRAZYGAMES_SDK_URL : options.sdkUrl;
     if (sdkUrl && !out.includes(sdkUrl)) {
       headSnippets.unshift(`<script src="${sdkUrl}"></script>`);
     }

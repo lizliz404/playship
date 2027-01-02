@@ -111,7 +111,7 @@ Do not pass fake capsule values on web. `capsuleBottom` / `capsule` are for meas
 
 ## WeChat wiring pattern
 
-Use `wechat-kit/runtime/safeArea.ts`:
+Use `platforms/wechat/runtime/safeArea.ts`:
 
 ```ts
 const snap = readSafeArea(wxApi);
@@ -148,9 +148,9 @@ Use the same transform for drawing and hit registration. If either uses raw devi
 Use `scale` as the required magnification at the subject plane.
 
 - Orthographic cameras: derive half extents as `cssW / (2 * scale)` and `cssH / (2 * scale)`, then shift the camera/rig so the projected subject center lands at the screen position implied by `offsetX/offsetY`.
-- Perspective cameras: derive FOV or camera distance from the required pixels-per-unit at the subject distance, following the proven `pocket-shell` pattern, then verify projected bounds in QA.
+- Perspective cameras: derive FOV or camera distance from the required pixels-per-unit at the subject distance, then verify projected bounds in QA.
 - Keep interpolation outside the solver. The solver returns the current target frame; the camera/rig may ease toward it as long as the target itself is clipping-safe.
 
 ## QA contract
 
-Game verification scripts must cover at least `375×667`, `390×844`, `768×560`, and `1440×900`, assert zero clipping, healthy dominant fill, correct hit floors, and capsule/safe-area clearance. See `../ADAPTIVE-VIEWPORT-STANDARD.md` for the mandatory matrix and adoption rules.
+Game verification scripts must cover at least `375×667`, `390×844`, `768×560`, and `1440×900`, assert zero clipping, healthy dominant fill, correct hit floors, and capsule/safe-area clearance. See [`../../standards/ADAPTIVE-VIEWPORT-STANDARD.md`](../../standards/ADAPTIVE-VIEWPORT-STANDARD.md) for the mandatory matrix and adoption rules.

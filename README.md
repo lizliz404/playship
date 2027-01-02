@@ -2,30 +2,32 @@
 
 # `playship`
 
-### Build once. Ship HTML5 / Three.js / Canvas games to Web, WeChat Mini-Game, Douyin Xiaozhan, Bilibili Toy & TapTap Play — with a Multimodal Cold-Start Critic.
-
-**Zero runtime dependencies. Pure TypeScript contracts. Mechanical platform gates. Agent-native by design.**
+**Ship one web game cleanly across Web, Bilibili Toy, TapTap Play, Douyin Xiaozhan, and WeChat Mini-Game — zero bloat, pure TypeScript kits, real audiovisual QA.**
 
 *一次开发，五端发布。专为 HTML5 / Three.js / Canvas 游戏打造的零依赖多端工程套件与冷启动音画评审器。*
 
-[![Node](https://img.shields.io/badge/node-%3E%3D22.6-brightgreen?style=flat-square)](#quick-start)
-[![Dependencies](https://img.shields.io/badge/runtime_deps-0-blue?style=flat-square)](#architecture)
-[![Platforms](https://img.shields.io/badge/targets-5_platforms-ff6b2b?style=flat-square)](#platform-matrix--mechanical-gates)
-[![License](https://img.shields.io/badge/license-MIT-black?style=flat-square)](LICENSE)
+<p>
+  <a href="#60-second-quickstart"><img src="https://img.shields.io/badge/node-%3E%3D22.6-2ea043?style=flat-square" alt="Node >= 22.6" /></a>
+  <a href="#packages--platform-kits"><img src="https://img.shields.io/badge/runtime_deps-0-0969da?style=flat-square" alt="Zero Runtime Dependencies" /></a>
+  <a href="#platform-matrix--mechanical-gates"><img src="https://img.shields.io/badge/targets-Web%20%C2%B7%20Toy%20%C2%B7%20TapTap%20%C2%B7%20Douyin%20%C2%B7%20WeChat-ff6b2b?style=flat-square" alt="5 Targets" /></a>
+  <a href="#cold-start-multimodal-critic"><img src="https://img.shields.io/badge/QA-H.264%20%2B%20AAC%20Critic-8250df?style=flat-square" alt="Cold-Start Critic" /></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-1f2328?style=flat-square" alt="MIT License" /></a>
+</p>
+
+[Quickstart](#60-second-quickstart) · [Architecture](#architecture) · [Packages & Kits](#packages--platform-kits) · [Platform Gates](#platform-matrix--mechanical-gates) · [Cold-Start Critic](#cold-start-multimodal-critic) · [Agent Manual](AGENTS.md)
 
 </div>
 
 ---
 
-Shipping a web game to **one** Chinese mini-game platform is painful. Shipping the **same** codebase to **five** — Web, WeChat Mini-Game, Douyin Xiaozhan (抖音小站), Bilibili Toy, and TapTap Play — usually collapses into copy-pasted hacks, broken safe areas, leaked analytics tags, silent audio, and mystery review rejections.
+Shipping a web game to **one** mini-game sandbox means fighting safe-area capsules, broken pointer coordinates, leaked analytics scripts, silent iOS audio, and cryptic upload rejections. Shipping the **same** HTML5 / Three.js / Canvas codebase to **five** targets — **Web, Bilibili Toy, TapTap Play, Douyin Xiaozhan (抖音小站), and WeChat Mini-Game** — usually fractures into fragile per-platform forks.
 
-**`playship`** turns that chaos into one crisp, deterministic, AI-agent-friendly toolkit:
+**`playship`** keeps your game core pure and pushes every platform quirk to thin, tested boundaries:
 
-- **One `GameHost` contract** (`packages/host-kit`) connecting Web, all 4 mini-game sandboxes, and automated critics.
-- **One t=0ms Boot Curtain + Kinetic Intro Hero + AAA Settings Sheet** (`packages/shell-kit`) tuned for the first 5 seconds.
-- **Four symmetric platform kits** (`platforms/{wechat,douyin,bilibili-toy,taptap}`) with `verify`, `sync`, `pack`, and dry-run-by-default publishing.
-- **One Multimodal Cold-Start Critic** (`critic/`) that records real Web Audio BGM/SFX + screen frames into a synced H.264/AAC MP4 so a fresh reviewer judges your game like a skeptical first-time player.
-- **One zero-dependency CLI** (`bin/playship.mjs`) + declarative Vite HTML transformer (`packages/cli/viteTargetPlugin.mjs`).
+- **6 Pure TypeScript Kits** (`host-kit`, `viewport-kit`, `shell-kit`, `gesture-kit`, `coach-kit`, `share-kit`) — zero runtime dependencies, directly runnable and unit-tested in Node `>= 22.6`.
+- **4 Symmetric Platform Adapters** (`platforms/{bilibili-toy,taptap,douyin,wechat}`) — identical `verify · sync [--check] · pack · dry-run publish` workflow with SHA-256 vendor & drift verification.
+- **1 Zero-Dependency CLI + Vite Target Plugin** (`bin/playship.mjs`, `packages/cli/viteTargetPlugin.mjs`) — declarative HTML/asset transforms per target and a workspace-wide status matrix.
+- **1 Multimodal Cold-Start Critic** (`critic/record-playthrough.mjs`) — captures live browser frames + live Web Audio BGM/SFX into a wall-clock-synced H.264/AAC MP4 so a fresh reviewer judges the first 30 seconds like a skeptical player.
 
 ---
 
@@ -33,55 +35,102 @@ Shipping a web game to **one** Chinese mini-game platform is painful. Shipping t
 
 ```mermaid
 flowchart LR
-    Game["Your Game\n(HTML5 / Three.js / Canvas 2D)"]
-    Host["packages/host-kit\nUnified GameHost Contract"]
-    Shell["packages/shell-kit\nBoot Curtain + Intro + Settings"]
-    VP["packages/viewport-kit\nAdaptive Safe-Area Engine"]
-    Gest["packages/gesture-kit\nFirst-Run Gesture Hints"]
-    Share["packages/share-kit\nReceipt / GIF Share Engine"]
-    CLI["bin/playship.mjs\n+ viteTargetPlugin.mjs"]
+    Core["Game Core\n(HTML5 / Three.js / Canvas 2D)"]
 
-    Game --> Host
-    Game --> Shell
-    Game --> VP
-    Game --> Gest
-    Game --> Share
-    Host --> CLI
+    subgraph Kits["Pure TypeScript Kits (packages/)"]
+        Host["host-kit\nGameHost Contract"]
+        VP["viewport-kit\nAdaptive Safe-Area Solver"]
+        Shell["shell-kit\nBoot Curtain · Intro · Settings"]
+        Gest["gesture-kit\nWordless Diegetic Hints"]
+        Coach["coach-kit\nMicro-Coaching & Drag Cue"]
+        Share["share-kit\nReceipt · Dither · GIF Transport"]
+    end
 
-    CLI --> Web["Web / Portal Hub"]
-    CLI --> WX["platforms/wechat\nwx.mjs"]
-    CLI --> DY["platforms/douyin\ndy.mjs"]
-    CLI --> Toy["platforms/bilibili-toy\ntoy-kit.mjs"]
-    CLI --> Tap["platforms/taptap\ntap.mjs"]
-    CLI --> Critic["critic/\nCold-Start Critic MP4"]
+    CLI["playship CLI & Vite Plugin\nbin/playship.mjs · viteTargetPlugin.mjs"]
+
+    subgraph Targets["Platform Adapters (platforms/)"]
+        Web["Web / Portal Hub"]
+        Toy["Bilibili Toy\ntoy-kit.mjs"]
+        Tap["TapTap Play\ntap.mjs"]
+        DY["Douyin Xiaozhan\ndy.mjs"]
+        WX["WeChat Mini-Game\nwx.mjs"]
+    end
+
+    Critic["Cold-Start Critic\ncritic/record-playthrough.mjs\n(Synced H.264 + AAC MP4)"]
+
+    Core --> Host & VP & Shell & Gest & Coach & Share
+    Kits --> CLI
+    CLI --> Web & Toy & Tap & DY & WX
+    Targets --> Critic
 ```
 
 ---
 
-## 60-Second Quick Start
+## Packages & Platform Kits
+
+Every core kit is pure TypeScript with **zero runtime dependencies** (only the opt-in `share-kit/gif` adapter uses MIT `gifenc`). Platform adapters rely strictly on Node.js built-ins plus pinned, SHA-256-verified official validators where required.
+
+### Core Packages (`packages/`)
+
+| Package | Path & Export | Runtime Deps | What Problem It Solves | Status |
+| --- | --- | :---: | --- | :---: |
+| **CLI & Vite Plugin** | [`packages/cli`](packages/cli/) (`playship/cli`, `playship/vite`) | `0` | Scans multi-game workspaces, enforces [`game.manifest.schema.json`](packages/cli/game.manifest.schema.json), transforms `index.html` per target, strips SEO/analytics/junk on sandbox builds. | Stable |
+| **Host Kit** | [`packages/host-kit`](packages/host-kit/) (`playship/host-kit`) | `0` | Single `GameHost` contract for storage, lifecycle, audio unlock/mute, safe area, share flags, and critic snapshots across Web, all 4 sandboxes, and automated QA. | Stable |
+| **Viewport Kit** | [`packages/viewport-kit`](packages/viewport-kit/) (`playship/viewport-kit`) | `0` | Pure, DOM-free adaptive layout solver: 7 canonical viewport classes, continuous margins, measured WeChat capsule clearance (`+8px`), zero clipping, `48px`/`36px` hit floors. | Stable |
+| **Shell Kit** | [`packages/shell-kit`](packages/shell-kit/) (`playship/shell-kit`) | `0` | Flash-free `t=0ms` boot curtain, live-canvas-behind-glass kinetic intro hero with word-count guardrails, and minimalist glass settings sheet (`shell.css` included). | Stable |
+| **Gesture Kit** | [`packages/gesture-kit`](packages/gesture-kit/) (`playship/gesture-kit`) | `0` | Wordless, hand-drawn SVG control hints that adapt live across gyro, touch, and desktop pointer without polling (`sync.mjs` vendors with SHA-256 drift checks). | Stable |
+| **Coach Kit** | [`packages/coach-kit`](packages/coach-kit/) (`playship/coach-kit`) | `0` | Progressive micro-coaching state machine (`action`/`note`/`point`/`read`), SVG `evenodd` cutout spotlight, soft/strict locks, rollback on board drift, and input-adaptive drag cues. | Stable |
+| **Share Kit** | [`packages/share-kit`](packages/share-kit/) (`playship/share-kit`) | `0` *(opt-in `gifenc` for GIF)* | Zero-backend share transport (iOS files-only, Android Web Share, WeChat H5 data-URL preview, Mini-Game `showShareImageMenu`), WebGL ring buffer, Code 128-B barcode, Atkinson 1-bit dithering, tactile WebAudio foley. | Stable |
+
+### Platform Adapters (`platforms/`) & QA (`critic/`)
+
+| Component | Path & CLI Entry | Runtime Deps | What Problem It Solves | Status |
+| --- | --- | :---: | --- | :---: |
+| **Bilibili Toy** | [`platforms/bilibili-toy`](platforms/bilibili-toy/) (`toy-kit.mjs`) | `0` *(pinned `toy_doctor.py`)* | Cloud storage batching + `307044` backoff, monotonic leaderboard bridge, `<= 50 MiB` / `index.html <= 1 MiB` gates, two-stage preview-fingerprint confirmation. | Stable |
+| **TapTap Play** | [`platforms/taptap`](platforms/taptap/) (`tap.mjs`) | `0` *(pinned `taptap-play.mjs`)* | Feed bridge, `<= 32 MiB` / `<= 500` files gates, `data-feed-anchor` + bilingual locale + cover `<= 300 KiB` checks, ad-free enforcement, dry-run publish. | Stable |
+| **Douyin Xiaozhan** | [`platforms/douyin`](platforms/douyin/) (`dy.mjs`) | `0` | Feed/Detail split gate, landscape Feed button guard, `pointerToCanvasUV()` (blocks `event.canvasX/Y`), symmetric safe-width math, cloud archive fallback, `<= 50 MiB` pack. | Stable |
+| **WeChat Mini-Game** | [`platforms/wechat`](platforms/wechat/) (`wx.mjs`) | `0` *(wraps `miniprogram-ci`)* | Modern `wx` safeArea/capsule APIs, iOS audio recovery lifecycle, versioned storage, 5:4 share cards, adGate, 4 MiB main-package & CN-leak mechanical gates, redacted upload plan. | Stable |
+| **Cold-Start Critic** | [`critic`](critic/) (`record-playthrough.mjs`) | Playwright + `ffmpeg` | Records real CDP screencast frames + live Web Audio tap (`GainNode` → Opus WebM → 48 kHz WAV) into a synced H.264/AAC MP4 with `ffprobe` & loudness check. | Stable |
+
+---
+
+## 60-Second Quickstart
+
+### 1. Clone and verify everything in one command (no `npm install` needed)
 
 ```bash
-# 1. Clone and run the entire test + hygiene suite (zero npm install required!)
-git clone https://github.com/playship/playship.git
+git clone https://github.com/lizliz404/playship.git
 cd playship
-npm test
-npm run verify:hygiene
+npm run verify
+```
 
-# 2. Scan any local workspace of games
+`npm run verify` runs the entire CLI, package, and 4-platform unit test suites (`89` tests) plus the zero-leak hygiene scanner (`scripts/verify-hygiene.mjs`).
+
+### 2. Inspect, verify, and pack a game workspace
+
+```bash
+# Scan a directory of game repos (or pass no --dir to inspect cwd)
 node bin/playship.mjs status --dir ./my-games
 
-# 3. Run target-specific mechanical gates (dry-run or live)
+# Run target-specific mechanical verification gates
+node bin/playship.mjs verify my-game --dir ./my-games --target toy
+node bin/playship.mjs verify my-game --dir ./my-games --target taptap
 node bin/playship.mjs verify my-game --dir ./my-games --target douyin
-node bin/playship.mjs pack   my-game --dir ./my-games --target toy --dry-run
+node bin/playship.mjs verify my-game --dir ./my-games --target wechat
 
-# 4. Record a real audiovisual Cold-Start Critic playthrough
+# Preview a submission pack without mutating or publishing anything
+node bin/playship.mjs pack my-game --dir ./my-games --target douyin --dry-run
+
+# Record a real mobile Cold-Start Critic audiovisual playthrough
 node critic/record-playthrough.mjs \
   --dist ./my-games/my-game/dist \
   --preset mobile \
   --out ./tmp/critic-mobile.mp4
 ```
 
-### Drop `viteTargetPlugin` into your `vite.config.ts`
+### 3. Wire the pure TypeScript kits into your game
+
+#### Vite target transform (`vite.config.ts`)
 
 ```ts
 import { defineConfig } from 'vite';
@@ -90,19 +139,15 @@ import { viteTargetPlugin } from 'playship/vite';
 export default defineConfig({
   plugins: [
     viteTargetPlugin({
-      target: (process.env.PLAYSHIP_TARGET as any) || 'web',
+      target: (process.env.PLAYSHIP_TARGET as 'web' | 'toy' | 'taptap' | 'douyin' | 'wechat') || 'web',
     }),
   ],
 });
 ```
 
-One flag (`PLAYSHIP_TARGET=web|wechat|douyin|toy|taptap`) strips SEO/analytics/redirects, sets relative `base: './'`, injects the right SDK & feed anchors, sets `__DISABLE_EXTERNAL_SHARE__`, and cleans web-only junk files (`og.png`, `favicon.*`, `_headers`) on `closeBundle`.
+Setting `PLAYSHIP_TARGET=toy|taptap|douyin|wechat` switches to relative `base: './'`, strips SEO/analytics/inline redirects, injects the required SDK or TapTap `data-feed-anchor`, defines `__DISABLE_EXTERNAL_SHARE__`, and deletes web-only junk (`og.png`, `favicon.*`, `_headers`) on `closeBundle`.
 
----
-
-## Unified `GameHost` Contract
-
-Stop scattering platform checks across gameplay code. Bind once to `GameHost`:
+#### Unified `GameHost` contract (`packages/host-kit`)
 
 ```ts
 import { bindRuntimeToHost, resolveGameHost } from 'playship/host-kit';
@@ -114,7 +159,7 @@ game.setStorage(host.storage);
 bindRuntimeToHost(host, {
   lifecycle: {
     startDemo: () => game.startDemo(),
-    startHuman: (cont) => game.startHuman(Boolean(cont)),
+    startHuman: (continueRun) => game.startHuman(Boolean(continueRun)),
     setPaused: (paused) => game.setPaused(paused),
   },
   audio: {
@@ -134,70 +179,148 @@ bindRuntimeToHost(host, {
 });
 ```
 
+#### Adaptive safe-area framing (`packages/viewport-kit`)
+
+```ts
+import { computeAdaptiveFrame, hitTargetFloorPx } from 'playship/viewport-kit';
+
+const frame = computeAdaptiveFrame(
+  {
+    width: stageRect.width,
+    height: stageRect.height,
+    safeTop: 44,
+    safeBottom: 34,
+    capsuleBottom: wxCapsuleBottom, // omit on normal web
+    pointer: isCoarse ? 'coarse' : 'fine',
+  },
+  { x: 0, y: 0, width: worldWidth, height: worldHeight },
+  { paddingY: hudReservePx },
+);
+
+const minTouchPx = hitTargetFloorPx(isCoarse ? 'coarse' : 'fine'); // 48px coarse / 36px fine
+const screenX = worldX * frame.scale + frame.offsetX;
+const screenY = worldY * frame.scale + frame.offsetY;
+```
+
+#### Boot curtain, kinetic intro & settings (`packages/shell-kit`)
+
+```ts
+import 'playship/shell-kit/shell.css';
+import {
+  createSettingsModel,
+  mountBootCurtain,
+  mountIntroHero,
+  mountSettingsSheet,
+} from 'playship/shell-kit';
+
+const curtain = mountBootCurtain({
+  title: 'STAR DRIFT',
+  tagline: 'ORBIT · DODGE · SURVIVE',
+  theme: { bg: '#0b1018', accent: '#ff6b2b', accent2: '#ffd166' },
+});
+curtain.setProgress(0.8);
+await curtain.reveal();
+
+const hero = mountIntroHero({
+  title: 'STAR DRIFT',
+  eyebrow: 'ARCADE RUNNER',
+  hook: 'Weave through solar debris. Beat your best run.',
+  ctaLabel: 'PLAY',
+  microHint: 'TAP OR SPACE',
+  onStart: () => {
+    hero.setVisible(false);
+    game.startHuman(true);
+  },
+});
+
+const settings = createSettingsModel({}, { storage: host.storage });
+mountSettingsSheet({
+  model: settings,
+  onRestart: () => game.restart(),
+  onReturnToTitle: () => game.returnToTitle(),
+});
+```
+
 ---
 
 ## Platform Matrix & Mechanical Gates
 
-Every platform kit follows the exact same symmetric contract: **`verify` · `sync [--check]` · `pack` · dry-run-by-default `publish`/`upload`**.
+Every sandbox adapter shares the same symmetric CLI verbs: **`verify` · `sync [--check]` · `pack` · dry-run-by-default `publish`/`upload`**.
 
-| Target | CLI Entry | Package Limit | Hard Mechanical Gates | Publish Safety |
+| Target | CLI Entry | Package Budget | Hard Mechanical Gates | Publish Safety Gate |
 | --- | --- | --- | --- | --- |
-| **WeChat Mini-Game** | `platforms/wechat/wx.mjs` | Subpackage-aware | `game.json` & runtime drift, storage/audio/safeArea/adGate primitives, secret redaction | Requires `--preview` or `--upload` (defaults `--dry-run`) |
-| **Douyin Xiaozhan (抖音小站)** | `platforms/douyin/dy.mjs` | `<= 50 MiB` | `openplay.json`, mandatory `scenes/feed.js` + `detailEntry` split, landscape Feed forbids `customDetailEntryButton`/`setBtnVisibility`/`enterDetail`, blocks `event.canvasX/Y` & `<input>`/`<textarea>`, checks `deferFeedReady` | Requires `--confirm` (defaults `--dry-run`) |
-| **Bilibili Toy** | `platforms/bilibili-toy/toy-kit.mjs` | `<= 50 MiB` (`index.html <= 1 MiB`) | Pinned `vendor/toy_doctor.py` (SHA-256 verified), forbids `<iframe>`/analytics/third-party logins, validates slug/category/poster/icon | Requires `--confirm-preview` after opening `preview_url` |
-| **TapTap Play** | `platforms/taptap/tap.mjs` | `<= 32 MiB` (`<= 500` files, `<= 8 MiB`/file) | Pinned `vendor/taptap-play.mjs` (SHA-256 verified), requires `data-feed-anchor`, `zh-CN.json` + `en.json`, `devModel`, cover `<= 300 KiB`, zero ads/analytics | Requires `--confirm` (defaults `--dry-run`) |
+| **Web / Portal Hub** | `bin/playship.mjs` | Game-defined | Preserves SEO/OG/canonical tags, runs game `verify:all`, optional `sync-hub` copy. | Standard static deploy |
+| **Bilibili Toy** | `platforms/bilibili-toy/toy-kit.mjs` | `<= 50 MiB` (`index.html <= 1 MiB`) | SHA-256-verified `vendor/toy_doctor.py`, blocks `<iframe>`/analytics/third-party logins, enforces relative paths and distinct 4:3 `poster` + square `icon`. | Two-stage: `preview` writes SHA-256 fingerprint; `submit` requires `--confirm-preview` with matching tree hash |
+| **TapTap Play** | `platforms/taptap/tap.mjs` | `<= 32 MiB` (`<= 500` files, `<= 8 MiB`/file) | SHA-256-verified `vendor/taptap-play.mjs check`, requires `data-feed-anchor`, `zh-CN.json` + `en.json`, `devModel`, cover `<= 300 KiB`, zero ads/analytics. | Defaults `--dry-run`; requires explicit `--confirm` |
+| **Douyin Xiaozhan** | `platforms/douyin/dy.mjs` | `<= 50 MiB` | `openplay.json` + mandatory `scenes/feed.js` / `detailEntry` split, landscape Feed blocks `customDetailEntryButton`/`setBtnVisibility`/`enterDetail`, blocks `event.canvasX/Y` & `<input>`/`<textarea>`, checks `deferFeedReady`. | Defaults `--dry-run`; requires explicit `--confirm` |
+| **WeChat Mini-Game** | `platforms/wechat/wx.mjs` | `<= 4 MiB` main package (subpackage-aware) | `game.json` & `project.config.json` schema, blocks `.webp` / `new Function` / scattered `wx.getSystemInfoSync`, 5:4 share card ratio, CN string-leak scan, runtime SHA-256 drift. | Defaults `--dry-run`; requires `--preview` or `--upload`; redacts secrets |
 
 ---
 
 ## Cold-Start Multimodal Critic
 
-Static builds, `0 console errors`, audio RMS checks, and desktop screenshots **miss** harsh BGM, janky card curves, confusing first-5-second UX, and AI-slop chrome.
+Passing `tsc`, `0 console errors`, and desktop screenshots still lets piercing BGM, janky curves, cramped mobile layouts, and confusing first-5-second UX ship to players.
 
-`critic/record-playthrough.mjs` captures **real browser screencast frames + live Web Audio BGM/SFX** (tapped cleanly via `GainNode` → `MediaStreamAudioDestinationNode` → Opus WebM, zero `ScriptProcessorNode` crackle) and muxes them with `ffmpeg` into a synced H.264 + AAC MP4 (`+faststart`).
+[`critic/record-playthrough.mjs`](critic/record-playthrough.mjs) injects a pre-load `AudioContext` destination tap (`GainNode` → `MediaStreamAudioDestinationNode` → Opus WebM, zero `ScriptProcessorNode` crackle) alongside CDP `Page.startScreencast`, mixes exact-length 48 kHz stereo PCM audio, and muxes a wall-clock-synced H.264 + AAC MP4 (`+faststart`) verified with `ffprobe` and `ffmpeg -af volumedetect`.
 
-Hand the MP4 to a **fresh, zero-context multimodal reviewer** with zero author excuses. Grade on:
+Hand the MP4 to a **fresh, zero-context reviewer** (human or multimodal model) and grade on six concrete criteria:
 
-1. **Audio Pleasantness** — Would a stranger loop this BGM for 5 minutes?
-2. **First-5-Second Comprehension** — Do they immediately know what to tap without reading paragraphs?
+1. **Audio Pleasantness** — Would a stranger happily loop this BGM for 5 minutes?
+2. **First-5-Second Comprehension** — Is the first action obvious with zero walls of text?
 3. **Motion, Curves & Edge Cases** — Do arcs, particles, and layouts hold up under dynamic state changes?
-4. **Zero Dev Jargon & Zero AI-Slop** — No leaked seeds, mystery buttons, or cluttered chrome.
-5. **Mobile Ergonomics (390×844)** — Comfortable touch targets, crisp hierarchy, zero clipping.
-6. **Settings & Basics** — Music + SFX + Lang + Speed/Quality + Restart + Title.
+4. **Zero Dev Jargon & Zero Clutter** — No leaked seeds, debug labels, or mystery chrome.
+5. **Mobile Ergonomics (`390×844`)** — `>= 48px` touch targets, legible hierarchy, zero clipping or overlap.
+6. **Settings & Basics** — Music + SFX + Language + Speed/Quality + Restart + Title.
 
-See [`critic/README.md`](critic/README.md) for the full rubric and auto-reject loop.
+See [`critic/README.md`](critic/README.md) and [`critic/scenarios/example-card-game.mjs`](critic/scenarios/example-card-game.mjs) for custom scenario authoring and the `PASS`/`REJECT` loop.
 
 ---
 
-## Directory Map
+## Portable Engineering Standards
+
+Reusable specifications live in [`standards/`](standards/):
+
+- [`standards/ADAPTIVE-VIEWPORT-STANDARD.md`](standards/ADAPTIVE-VIEWPORT-STANDARD.md) — Continuous device sensing, 7 canonical viewport classes, WeChat capsule rules, and mandatory 4-viewport QA matrix.
+- [`standards/INPUT-AND-UX-STANDARD.md`](standards/INPUT-AND-UX-STANDARD.md) — Dual keyboard families (WASD + Arrows), trackpad/hybrid handoff, touch stick curves, and mechanical CI ban list.
+- [`standards/BGM-AUDIO-STANDARD.md`](standards/BGM-AUDIO-STANDARD.md) — Hybrid pre-rendered bed + sample-locked adaptive stems, `0` timer/oscillator BGM rule, `-18 LUFS` / `-14 LUFS` loudness targets, and WeChat iOS recovery.
+- [`standards/KERNEL-MD-GUIDE.md`](standards/KERNEL-MD-GUIDE.md) — Short, sharp game-kernel design document guide (`KERNEL.md`).
+
+---
+
+## Repository Structure
 
 ```text
 playship/
 ├── bin/playship.mjs            # Executable CLI shim
 ├── packages/
 │   ├── cli/                    # Workspace scanner, status matrix, Vite target plugin & manifest schema
-│   ├── host-kit/               # Unified GameHost contract & legacy hook adapter
-│   ├── shell-kit/              # t=0ms boot curtain, kinetic Intro hero & minimalist settings sheet
-│   ├── viewport-kit/           # Adaptive viewport & safe-area layout engine
-│   ├── gesture-kit/            # Tactile first-run gesture hints + sync script
-│   └── share-kit/              # Ring-buffer GIF & receipt-style share card engine
+│   ├── host-kit/               # Unified GameHost contract & legacy feed-hook adapter
+│   ├── viewport-kit/           # Pure adaptive viewport & safe-area layout solver
+│   ├── shell-kit/              # Flash-free boot curtain, kinetic intro hero & settings sheet
+│   ├── gesture-kit/            # Live device/modality-adaptive wordless gesture hints + sync.mjs
+│   ├── coach-kit/              # Progressive micro-coaching engine, spotlight overlay & drag cues
+│   └── share-kit/              # Cross-platform share transport, ring buffer, barcode, dither & GIF
 ├── platforms/
-│   ├── wechat/                 # WeChat Mini-Game kit (wx.mjs)
-│   ├── douyin/                 # Douyin Xiaozhan kit (dy.mjs)
-│   ├── bilibili-toy/           # Bilibili Toy kit (toy-kit.mjs + pinned toy_doctor.py)
-│   └── taptap/                 # TapTap Play kit (tap.mjs + pinned taptap-play.mjs)
-├── critic/                     # Audiovisual Cold-Start Critic recorder & rubric
-├── standards/                  # Portable UX, Viewport, BGM Audio & KERNEL.md specs
-├── scripts/verify-hygiene.mjs  # Zero-leak CI hygiene gate
-├── AGENTS.md                   # 100X Agent-Native Operating Manual
-└── CONTRIBUTING.md
+│   ├── bilibili-toy/           # Bilibili Toy adapter (toy-kit.mjs + pinned vendor/toy_doctor.py)
+│   ├── taptap/                 # TapTap Play adapter (tap.mjs + pinned vendor/taptap-play.mjs)
+│   ├── douyin/                 # Douyin Xiaozhan adapter (dy.mjs)
+│   └── wechat/                 # WeChat Mini-Game adapter (wx.mjs)
+├── critic/                     # Audiovisual Cold-Start Critic recorder, rubric & example scenario
+├── standards/                  # Portable viewport, input/UX, BGM audio & KERNEL.md specs
+├── scripts/verify-hygiene.mjs  # Zero-leak path/domain/secret hygiene gate
+├── AGENTS.md                   # Agent-native operating manual (Claude Code, Gemini CLI, Codex, etc.)
+├── CONTRIBUTING.md             # Contribution principles & PR checklist
+└── LICENSE                     # MIT
 ```
 
 ---
 
-## Agent-Native? Start with [`AGENTS.md`](AGENTS.md)
+## Agent-Native Workflow
 
-Using Claude Code, Gemini CLI, Antigravity, Codex, or Devin? Point your agent straight at [`AGENTS.md`](AGENTS.md) for exact commands, 1-shot porting playbooks across all 4 platforms, Intro quality bars, and strict publish safety boundaries.
+Running with Claude Code, Gemini CLI, Antigravity, or Codex? Point your agent at [`AGENTS.md`](AGENTS.md) for the exact 1-shot porting playbooks across all 4 mini-game platforms, the 5-dimension Intro bar, and hard publish-safety boundaries.
 
-## License
+## Contributing & License
+
+Pull requests are welcome — see [`CONTRIBUTING.md`](CONTRIBUTING.md) and run `npm run verify` before opening a PR.
 
 [MIT](LICENSE) © 2026 Liz

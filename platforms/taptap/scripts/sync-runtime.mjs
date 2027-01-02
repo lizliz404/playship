@@ -69,7 +69,7 @@ export function syncRuntime(target, { check = false } = {}) {
   return { ok: true, target: appRoot, fileCount: srcFiles.length, problems: [] };
 }
 
-const HELP = `Usage:\n  node sync-runtime.mjs <target-game-dir> [--check]\n\nVendors _system/taptap-play-kit/runtime into <target>/taptap-kit/runtime\nand writes deterministic SHA-256 taptap-kit.manifest.json. --check is read-only.\n`;
+const HELP = `Usage:\n  node sync-runtime.mjs <target-game-dir> [--check]\n\nVendors platforms/taptap/runtime into <target>/taptap-kit/runtime\nand writes deterministic SHA-256 taptap-kit.manifest.json. --check is read-only.\n`;
 
 if (process.argv[1] && realpathSync(fileURLToPath(import.meta.url)) === realpathSync(resolve(process.argv[1]))) {
   const { flags, positional } = parseArgs(process.argv.slice(2));

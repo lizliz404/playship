@@ -1,10 +1,18 @@
 {
   "name": "playship",
   "version": "0.1.0",
-  "description": "Build once. Ship HTML5 / Three.js / Canvas games to Web, WeChat Mini-Game, Douyin Xiaozhan, Bilibili Toy & TapTap Play — with a Multimodal Cold-Start Critic.",
+  "description": "Ship one web game cleanly across Web, Bilibili Toy, TapTap Play, Douyin Xiaozhan, and WeChat Mini-Game — zero runtime dependencies, pure TypeScript kits, and real audiovisual QA.",
   "type": "module",
   "license": "MIT",
   "author": "Liz",
+  "homepage": "https://github.com/lizliz404/playship#readme",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/lizliz404/playship.git"
+  },
+  "bugs": {
+    "url": "https://github.com/lizliz404/playship/issues"
+  },
   "engines": {
     "node": ">=22.6.0"
   },
@@ -16,20 +24,26 @@
     "./vite": "./packages/cli/viteTargetPlugin.mjs",
     "./host-kit": "./packages/host-kit/index.ts",
     "./shell-kit": "./packages/shell-kit/index.ts",
+    "./shell-kit/shell.css": "./packages/shell-kit/shell.css",
     "./viewport-kit": "./packages/viewport-kit/adaptiveViewport.ts",
     "./gesture-kit": "./packages/gesture-kit/gestureHintKit.ts",
+    "./gesture-kit/gesture-hint.css": "./packages/gesture-kit/gesture-hint.css",
     "./coach-kit": "./packages/coach-kit/index.ts",
+    "./coach-kit/coach-kit.css": "./packages/coach-kit/coach-kit.css",
+    "./share-kit": "./packages/share-kit/index.ts",
+    "./share-kit/dither": "./packages/share-kit/adapters/dither.ts",
+    "./share-kit/gif": "./packages/share-kit/adapters/gifExporter.ts",
     "./platforms/douyin": "./platforms/douyin/runtime/index.ts",
     "./platforms/bilibili-toy": "./platforms/bilibili-toy/runtime/index.ts",
     "./platforms/taptap": "./platforms/taptap/runtime/index.ts",
-    "./platforms/wechat": "./platforms/wechat/runtime/index.ts",
-    "./platforms/crazygames": "./platforms/crazygames/runtime/index.ts"
+    "./platforms/wechat": "./platforms/wechat/runtime/index.ts"
   },
   "scripts": {
+    "verify": "npm test && npm run verify:hygiene",
     "test": "npm run test:cli && npm run test:packages && npm run test:platforms",
     "test:cli": "node --test packages/cli/playship.test.mjs",
-    "test:packages": "node --experimental-strip-types --test packages/host-kit/hostBridge.test.ts packages/shell-kit/shellKit.test.ts packages/viewport-kit/adaptiveViewport.test.ts packages/gesture-kit/gestureHintKit.test.ts packages/coach-kit/coachKit.test.ts",
-    "test:platforms": "node --test platforms/wechat/test/*.test.mjs platforms/taptap/test/*.test.mjs platforms/bilibili-toy/test/*.test.mjs && node --experimental-strip-types --test platforms/douyin/test/*.test.mjs platforms/crazygames/test/*.test.mjs",
+    "test:packages": "node --experimental-strip-types --test packages/host-kit/hostBridge.test.ts packages/shell-kit/shellKit.test.ts packages/viewport-kit/adaptiveViewport.test.ts packages/gesture-kit/gestureHintKit.test.ts packages/coach-kit/coachKit.test.ts packages/share-kit/shareKit.test.ts",
+    "test:platforms": "node --test platforms/wechat/test/*.test.mjs platforms/taptap/test/*.test.mjs platforms/bilibili-toy/test/*.test.mjs && node --experimental-strip-types --test platforms/douyin/test/*.test.mjs",
     "verify:hygiene": "node scripts/verify-hygiene.mjs",
     "status": "node bin/playship.mjs status"
   },

@@ -21,8 +21,7 @@ game repos). The following MIT-licensed works were referenced or adapted:
 4. jal-co/boarding-pass — MIT — Copyright (c) 2026 Justin Levine
    https://github.com/jal-co/boarding-pass
    core/tearPattern.ts adapts the seeded perforation nib profile and clip-path tear
-   from src/boarding-pass/tear.ts for a horizontal receipt top edge. Full MIT text is
-   reproduced in sizzle/THIRD-PARTY-LICENSES.txt section 4.
+   from src/boarding-pass/tear.ts for a horizontal receipt top edge (MIT License).
 
    Other receipt interaction inspirations (MIT, no code copied):
    - https://github.com/UlviShabanbayli/domvybe-receipt-checkout

@@ -8,7 +8,7 @@
  *
  * Usage:
  *   node record-playthrough.mjs --url https://example.com/play/my-game/ --preset mobile --out ./out.mp4
- *   node record-playthrough.mjs --dist ./my-game/dist --preset desktop --scenario ./scenarios/lunar-logic.mjs --out ./out.mp4
+ *   node record-playthrough.mjs --dist ./my-game/dist --preset desktop --scenario ./scenarios/example-card-game.mjs --out ./out.mp4
  */
 
 import fs from "node:fs";

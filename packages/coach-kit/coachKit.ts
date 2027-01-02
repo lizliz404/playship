@@ -615,7 +615,7 @@ const DRAG_CUE_SVG =
   // Press-down contact ring at grip point & arrival halo at arrowhead
   '<circle class="ck-contact" cx="132" cy="36" r="19" stroke="#fff9eb" stroke-width="4.5"/>' +
   '<circle class="ck-release" cx="20" cy="36" r="14" stroke="#ffd136" stroke-width="3.5"/>' +
-  // Comic spark burst at arrival tip (Sizzle/gesture-kit vocabulary)
+  // Comic spark burst at arrival tip (gesture-kit vocabulary)
   '<g class="ck-flick">' +
   '<path d="M14 17 7 8m20 2 1-9M9 28l-8-1" stroke="#14171a" stroke-width="8"/>' +
   '<path d="M14 17 7 8" stroke="#ff6650" stroke-width="3.8"/>' +

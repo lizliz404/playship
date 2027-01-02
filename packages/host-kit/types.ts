@@ -11,7 +11,6 @@ export type GameHostTarget =
   | 'toy'
   | 'douyin'
   | 'wechat'
-  | 'crazygames'
   | 'critic';
 
 export type GameRunResult = 'win' | 'loss' | 'draw' | 'completed';
@@ -117,7 +116,7 @@ export interface GameHost<TMeta = Record<string, unknown>> {
 }
 
 /**
- * Legacy shape used by pig-highway's ad-hoc window.__PIG_FEED_HOOK__.
+ * Legacy feed-hook shape supported for gradual migration away from ad-hoc window globals.
  */
 export interface LegacyFeedHook<TMeta = Record<string, unknown>> {
   storage?: GameHostStorage;

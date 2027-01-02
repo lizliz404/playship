@@ -1,8 +1,8 @@
-# Host Kit (`_system/host-kit`)
+# Host Kit (`packages/host-kit`)
 
 Zero-dependency pure-TypeScript `GameHost` contract uniting Web, TapTap Play, Bilibili Toy, Douyin Xiaozhan, WeChat Mini-Game, and Cold-Start Critic.
 
-Replaces ad-hoc per-game globals such as `window.__PIG_FEED_HOOK__`.
+Replaces ad-hoc per-game window globals with a single normalized contract.
 
 ## Files
 
@@ -14,7 +14,7 @@ Replaces ad-hoc per-game globals such as `window.__PIG_FEED_HOOK__`.
 ## Usage in a Game
 
 ```ts
-import { bindRuntimeToHost, resolveGameHost } from '../../_system/host-kit/index.ts';
+import { bindRuntimeToHost, resolveGameHost } from 'playship/host-kit';
 
 const host = resolveGameHost();
 if (host.share.disableExternalShare) shareButton.style.display = 'none';

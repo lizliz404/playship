@@ -1,6 +1,6 @@
-# Studio Gesture Hint Kit
+# Gesture Hint Kit (`packages/gesture-kit`)
 
-Shared, wordless, hand-drawn diegetic control hints (modeled on *Muddy Pig Wash*): bold `#2E231D` ink outline, crisp `#FFFDF8` sticker halo, coral/gold accents, zero words.
+Shared, wordless, hand-drawn diegetic control hints: bold `#2E231D` ink outline, crisp `#FFFDF8` sticker halo, coral/gold accents, zero words.
 
 The hint is **environment-dynamic** instead of a single static tutorial sticker. It re-resolves live from the actual device + input state:
 

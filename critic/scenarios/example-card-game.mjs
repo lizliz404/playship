@@ -1,5 +1,5 @@
 /**
- * Lunar Logic mobile/desktop Cold-Start Critic playthrough scenario (~25s):
+ * Example card-game mobile/desktop Cold-Start Critic playthrough scenario (~25s):
  * Intro -> Start -> First-Run Guide -> Guided Card Play -> 3-Card Hand Hover & Play ->
  * Lock Shatter / Next Turn -> Settings Modal inspection.
  */

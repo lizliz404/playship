@@ -261,7 +261,7 @@ test('openDataBridge sanitizes typed messages, publishes wxgame scores, and no-o
 });
 
 test('telemetry uses deterministic FNV-1a sampling, funnel helper, sanitization, and reportAnalytics fail-safe', () => {
-  assert.equal(fnv1a32('brainrush'), fnv1a32('brainrush'));
+  assert.equal(fnv1a32('my-game'), fnv1a32('my-game'));
   assert.notEqual(fnv1a32('a'), fnv1a32('b'));
   assert.equal(deterministicSample('anything', 0), false);
   assert.equal(deterministicSample('anything', 1), true);

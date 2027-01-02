@@ -46,7 +46,7 @@ export function buildSubmissionPack(options) {
     status('title-game-json', gameTitleState === 'match' ? 'pass' : gameTitleState === 'missing' ? 'manual' : 'fail', gameTitle || 'game.json has no standard title field', 'If the MP backend registered name differs, stop and reconcile before submission.'),
     status('title-share-visual', shareExists && dims ? 'manual' : 'fail', shareExists ? `dist/${shareRel} ${dims ? `${dims.width}x${dims.height}` : 'unreadable'}` : 'missing share card', 'Open the image and visually confirm the Chinese title matches the registered MP name.'),
     status('share-aspect', dims && Math.abs(dims.width / dims.height - 1.25) <= 0.03 ? 'pass' : 'fail', dims ? `ratio ${(dims.width / dims.height).toFixed(4)}` : 'unavailable'),
-    status('mechanical-gate', 'manual', `node _system/wechat-kit/wx.mjs verify ${layout.distDir}`, 'Must be rerun at the exact final dist before upload.'),
+    status('mechanical-gate', 'manual', `node platforms/wechat/wx.mjs verify ${layout.distDir}`, 'Must be rerun at the exact final dist before upload.'),
     status('preview-real-device', 'manual', 'devtools preview QR', 'Android + iOS smoke: cold start <3s to first interaction, audio interruption, safe area, share challenge, ad no-fill path.'),
     status('privacy-scope', config.usesFriendData ? 'manual' : 'pass', config.usesFriendData ? 'usesFriendData=true' : 'offline/no friend data declared', 'Friend/cloud data requires matching MP privacy guidance and authorization degradation.'),
     status('ad-readiness', config.rewardedAdUnitId ? 'manual' : 'not-applicable', config.rewardedAdUnitId ? 'rewarded ad configured; validate complete vs early-close and no-fill' : 'no rewarded ad declared'),
@@ -103,7 +103,7 @@ const HELP = `Usage: node submission-pack.mjs <game-dir|dist-dir> [--out-dir <pa
 
 export function main(argv = process.argv.slice(2)) {
   const { flags, positional } = parseArgs(argv);
-  if (flags.help || !positional[0]) { console.log(HELP); return positional[0] ? 0 : 1; }
+  if (flags.help || !positional[0]) { console.log(HELP); return flags.help ? 0 : 1; }
   try {
     const built = buildSubmissionPack({ project: positional[0], configPath: flags.config ? String(flags.config) : undefined });
     const outDir = resolve(String(flags['out-dir'] || join(built.layout.appRoot, 'submission-pack')));

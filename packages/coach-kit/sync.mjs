@@ -8,7 +8,7 @@
  * and writes a deterministic SHA-256 manifest. `--check` is read-only.
  */
 import { createHash } from 'node:crypto';
-import { copyFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { copyFileSync, existsSync, mkdirSync, readFileSync, realpathSync, writeFileSync } from 'node:fs';
 import { dirname, join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -23,7 +23,7 @@ function sha256File(file) {
 function expectedManifest() {
   const files = {};
   for (const name of KIT_FILES) files[name] = sha256File(join(kitDir, name));
-  return { schemaVersion: 1, source: '_system/coach-kit', files };
+  return { schemaVersion: 1, source: 'playship/packages/coach-kit', files };
 }
 
 function manifestText() {
@@ -70,14 +70,15 @@ export function syncTarget(targetDir) {
   return checkTarget(target);
 }
 
-const HELP = `Usage: node sync.mjs <game-dir> [--check]\n\nVendors _system/coach-kit into <game-dir>/src/vendor/coach-kit and writes\na deterministic SHA-256 ${MANIFEST}. --check is read-only.\n`;
+const HELP = `Usage: node packages/coach-kit/sync.mjs <game-dir> [--check]\n\nVendors playship/packages/coach-kit into <game-dir>/src/vendor/coach-kit and writes\na deterministic SHA-256 ${MANIFEST}. --check is read-only.\n`;
 
 export function main(argv = process.argv.slice(2)) {
+  const help = argv.includes('--help') || argv.includes('-h');
   const check = argv.includes('--check');
-  const positional = argv.filter((arg) => !arg.startsWith('--'));
-  if (argv.includes('--help') || argv.includes('-h') || !positional[0]) {
+  const positional = argv.filter((arg) => !arg.startsWith('--') && arg !== '-h');
+  if (help || !positional[0]) {
     console.log(HELP);
-    return positional[0] ? 0 : 1;
+    return help ? 0 : 1;
   }
   if (check) {
     const result = checkTarget(positional[0]);
@@ -99,6 +100,6 @@ export function main(argv = process.argv.slice(2)) {
   }
 }
 
-if (process.argv[1] && fileURLToPath(import.meta.url) === fileURLToPath(new URL(`file://${process.argv[1]}`))) {
+if (process.argv[1] && realpathSync(fileURLToPath(import.meta.url)) === realpathSync(resolve(process.argv[1]))) {
   process.exitCode = main();
 }

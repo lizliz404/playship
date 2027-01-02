@@ -1,6 +1,6 @@
-# Studio BGM & Adaptive Audio Standard
+# BGM & Adaptive Audio Standard
 
-Status: permanent studio standard, established 2026-12-13. Companion to [INPUT-AND-UX-STANDARD.md](./INPUT-AND-UX-STANDARD.md) and [ADAPTIVE-VIEWPORT-STANDARD.md](./ADAPTIVE-VIEWPORT-STANDARD.md). Full due diligence: [evidence/2026-12-13-brainrush-bgm-global-dd.md](./evidence/2026-12-13-brainrush-bgm-global-dd.md).
+Status: portable Playship standard. Companion to [INPUT-AND-UX-STANDARD.md](./INPUT-AND-UX-STANDARD.md) and [ADAPTIVE-VIEWPORT-STANDARD.md](./ADAPTIVE-VIEWPORT-STANDARD.md).
 
 This standard governs background music (BGM), adaptive audio, and promo soundtrack alignment for mobile Web arcade titles and mini-games built with **playship**.
 
@@ -42,11 +42,11 @@ flowchart LR
 1. **Single context, zero pre-gesture construction**: Never create `AudioContext` / `wx.createWebAudioContext()` before the first user gesture.
 2. **Web lazy loading**: Never bundle BGM files into Web's initial JS/CSS payload (`0 KB` impact on `130 KB` initial budget). Fetch and decode asynchronously after first gesture.
 3. **WeChat local read + detached buffer guard**: Read packaged BGM with `wx.getFileSystemManager().readFile`, retain the compressed `ArrayBuffer` in memory (`~54 KB`), and pass `rawBuffer.slice(0)` to `decodeAudioData` (since `decodeAudioData` detaches its input `ArrayBuffer`).
-4. **WeChat iOS >= 17.5 High-Performance Mode recovery**: On `onShow`, if iOS `>= 17.5` high-performance mode is active, call `ctx.close()`, recreate `wx.createWebAudioContext()`, re-decode from `rawBuffer.slice(0)`, and restart synced `AudioBufferSourceNode` stems. Wire all lifecycle hooks (`onShow`, `onHide`, `onAudioInterruptionBegin`, `onAudioInterruptionEnd`) through `_system/wechat-kit/runtime/audioLifecycle.ts`.
+4. **WeChat iOS >= 17.5 High-Performance Mode recovery**: On `onShow`, if iOS `>= 17.5` high-performance mode is active, call `ctx.close()`, recreate `wx.createWebAudioContext()`, re-decode from `rawBuffer.slice(0)`, and restart synced `AudioBufferSourceNode` stems. Wire all lifecycle hooks (`onShow`, `onHide`, `onAudioInterruptionBegin`, `onAudioInterruptionEnd`) through `platforms/wechat/runtime/audioLifecycle.ts`.
 5. **Graceful fallback**: If `wx.createWebAudioContext` is absent (`SDKVersion < 2.19.0`) or `decodeAudioData` fails, fall back to one reused `wx.createInnerAudioContext({ useWebAudioImplement: false })` playing `bgm-bed.mp3` with `loop = true`.
 6. **Android 10-stream rule**: Never leave silent `gain = 0` oscillators running, and cap concurrent active SFX voices to `<= 6` so total streams stay under Android's 10-stream lossy threshold.
 
-## 4. BrainRush Canonical Target Spec (120 BPM Dual-Use)
+## 4. Reference Target Spec (120 BPM Dual-Use Arcade)
 
 | Parameter | Canonical Value | Notes |
 |---|---|---|
@@ -64,11 +64,11 @@ Every game adopting this standard must enforce these bounds in automated audio v
 
 | Metric | Hard Ceiling / Target | Gate Method |
 |---|---|---|
-| BGM JS timers / min | **`0`** (current BrainRush baseline: `500`) | Harness spy on `schedule` / `setTimeout` during playback |
-| BGM `OscillatorNode`s / min | **`0`** (current BrainRush baseline: `413–492`) | Harness spy on `createOscillator` (allowed for finite SFX only) |
+| BGM JS timers / min | **`0`** | Harness spy on `schedule` / `setTimeout` during playback |
+| BGM `OscillatorNode`s / min | **`0`** | Harness spy on `createOscillator` (allowed for finite SFX only) |
 | Active BGM graph nodes | **`<= 6`** static nodes (`<= 2` `BufferSource`, `<= 3` `Gain`, `1` `BiquadFilter`) | Audio graph unit assertion |
 | Steady-state JS audio CPU | **`< 0.1 ms/s`** | DevTools Performance / headless timing check |
-| Decoded `AudioBuffer` RAM | **`<= 2.5 MB`** (BrainRush target: **`~1.94 MB`**) | Exact `length * channels * 4` byte budget assertion |
+| Decoded `AudioBuffer` RAM | **`<= 2.5 MB`** (reference target: **`~1.94 MB`**) | Exact `length * channels * 4` byte budget assertion |
 | WeChat audio bundle delta | **`<= 65 KB`** for `350 KiB` cap (total `dist/ <= 350 KiB`) | `verify-wechat-purity.mjs` |
 | Web initial JS+CSS delta | **`0 KB`** | `verify-arch-gates.ts` (`<= 130 KB` raw) |
 | Loudness & True Peak | Game BGM **`-18 LUFS (±1)`**; Promo **`-14 LUFS (±1)`**; Peak **`<= -1.0 dBTP`** | `ffmpeg -af ebur128=peak=true` check |
